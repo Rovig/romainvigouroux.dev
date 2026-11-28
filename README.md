@@ -45,7 +45,7 @@ sudo bash /tmp/rv/deploy/install.sh https://github.com/Rovig/romainvigouroux.dev
 Pas de token : le 3B+ a déjà un tunnel Cloudflare, celui du site des peintures, et on lui ajoute simplement un nom
 d'hôte (étape 3).
 
-Ce que le script laisse intact : **nginx** (ports 80 et 8080), le `hugo` du système (0.111.3) dont dépend le site des
+Ce que le script laisse intact : **nginx** (port 80), le `hugo` du système (0.111.3) dont dépend le site des
 peintures, son webhook et son tunnel. Hugo 0.170.1 est installé **à part, dans `/opt/hugo`** (somme de contrôle
 vérifiée), en version `arm64` ou `arm` selon que le système est en 64 ou 32 bits. Caddy écoute sur `127.0.0.1:8090`
 et le script s'arrête sans rien modifier si ce port est déjà pris ; le site Caddy est un fichier séparé
@@ -116,7 +116,7 @@ Commandes utiles en local (avec [Hugo installé](https://gohugo.io/installation/
 | Besoin | Commande (sur le Pi) |
 |---|---|
 | Journal des déploiements | `journalctl -u site-update -f` |
-| Forcer un rebuild | `sudo -u blog env FORCE=1 /srv/romainvigouroux.dev/repo/deploy/update.sh` |
+| Forcer un rebuild | `sudo -u blog env FORCE=1 bash /srv/romainvigouroux.dev/repo/deploy/update.sh` |
 | Revenir à la version précédente | `ls /srv/romainvigouroux.dev/releases` puis `sudo -u blog ln -sfn <dossier> /srv/romainvigouroux.dev/current` |
 | Rapport à la demande | `sudo systemctl start site-report.service` |
 | Timers | `systemctl list-timers 'site-*'` |
