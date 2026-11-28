@@ -125,6 +125,8 @@ if ! grep -qs "romainvigouroux.caddy" /etc/caddy/Caddyfile; then
   install -m 0644 "$NOUVEAU" /etc/caddy/Caddyfile && rm -f "$NOUVEAU"
 fi
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+# « caddy validate » tourne en root et peut créer site.log en root : Caddy ne pourrait plus l'ouvrir.
+chown -R caddy:caddy /var/log/caddy
 systemctl enable caddy
 if systemctl is-active --quiet caddy; then systemctl reload caddy; else systemctl restart caddy; fi
 
