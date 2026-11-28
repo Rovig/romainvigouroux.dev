@@ -26,7 +26,7 @@ removePathAccents = true
   ]
   # Clé IndexNow (Bing — qui alimente aussi la recherche de ChatGPT et Copilot).
   # Génère-la avec : python3 -c "import uuid; print(uuid.uuid4().hex)"
-  indexnowKey = ""
+  indexnowKey = "7014c0a77e82452b9bb4aa4dbd56565e"
 
 [languages]
   [languages.fr]
