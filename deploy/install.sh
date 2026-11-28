@@ -15,7 +15,7 @@ BASE=/srv/romainvigouroux.dev
 PORT=8090   # doit correspondre à deploy/romainvigouroux.caddy
 
 echo "==> Vérification du port $PORT (avant toute modification du système)"
-# Le site rbrtvgrx est servi par nginx sur ce même Pi (ports 80 et 8080) : on vérifie qu'il n'y a pas de collision.
+# Le site rbrtvgrx est servi par nginx sur ce même Pi (port 80) : on vérifie qu'il n'y a pas de collision.
 OCCUPANT=$(ss -ltnpH "sport = :$PORT" 2>/dev/null || true)
 if [[ -n "$OCCUPANT" && "$OCCUPANT" != *caddy* ]]; then
   echo "Le port $PORT est déjà utilisé par autre chose que Caddy :"
@@ -129,7 +129,7 @@ systemctl enable caddy
 if systemctl is-active --quiet caddy; then systemctl reload caddy; else systemctl restart caddy; fi
 
 echo "==> Premier build"
-sudo -u blog env FORCE=1 "$BASE/repo/deploy/update.sh"
+sudo -u blog env FORCE=1 bash "$BASE/repo/deploy/update.sh"   # bash explicite : le bit exécutable peut manquer
 
 echo "==> Timers systemd"
 install -m 0644 "$BASE"/repo/deploy/systemd/*.{service,timer} /etc/systemd/system/

@@ -9,5 +9,5 @@ User=blog
 Group=blog
 WorkingDirectory=/srv/romainvigouroux.dev/repo
 EnvironmentFile=-/etc/romainvigouroux/secrets.env
-ExecStart=/srv/romainvigouroux.dev/repo/deploy/update.sh
+ExecStart=/bin/bash /srv/romainvigouroux.dev/repo/deploy/update.sh
 Nice=10
