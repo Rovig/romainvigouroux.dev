@@ -2,9 +2,10 @@
 title: "Traduire un livre entier avec un LLM local ou n'importe quelle API"
 description: "Stridon traduit EPUB, PDF illustrés, sous-titres et articles web avec Ollama, Claude, GPT ou DeepL, en gardant la structure du document et en reprenant là où il s'est arrêté."
 date: 2026-11-27
+lastmod: 2026-11-28
 slug: traduire-un-livre-avec-un-llm-local
 tags: [LLM local, Architecture IA, Agentic coding]
-keywords: [traduction automatique, Ollama, LLM, EPUB, PDF, Claude, open source]
+keywords: [traduction automatique, Ollama, LLM, EPUB, PDF, open source, architecture IA]
 tldr: "Traduire un livre avec un LLM n'est pas un problème de prompt mais de document : découper sans casser la structure, garder le contexte, survivre aux coupures et pouvoir changer de modèle. Stridon sépare le moteur, le cache, les traducteurs et les formats pour résoudre chacun de ces points."
 problem: "Traduire un livre ou un long PDF illustré avec une IA, sans perdre la mise en page et sans tout recommencer à la moindre coupure."
 context: "Outil personnel publié en open source, utilisé en ligne de commande, avec des modèles locaux gratuits ou des API payantes."
@@ -40,36 +41,36 @@ linkedin_post: |
 
   #LLM #AgenticCoding #OpenSource
 ---
-Traduire un livre avec un LLM pose surtout des problèmes de document : découper sans casser la structure, garder
-la cohérence d'un chapitre à l'autre, survivre aux coupures et pouvoir changer de modèle. J'ai écrit Stridon, un
-outil open source en ligne de commande, qui traduit EPUB, PDF illustrés, Markdown, sous-titres et articles web avec
-un modèle local via Ollama ou une quinzaine de services, et qui reprend là où il s'est arrêté.
+Traduire un livre avec un LLM pose surtout des problèmes de document : découper sans casser la structure, garder la
+cohérence d'un chapitre à l'autre, survivre aux coupures et pouvoir changer de modèle. J'ai conçu Stridon, un outil
+open source en ligne de commande, qui traduit EPUB, PDF illustrés, Markdown, sous-titres et articles web avec un modèle
+local via Ollama ou une quinzaine de services, et qui reprend là où il s'est arrêté.
 
-## La situation
+## Coller un chapitre dans un chat ne fait pas un livre traduit
 
-Lire un livre sans DRM, un rapport en PDF plein de figures ou un article web dans une autre langue que celle de
-sa publication reste laborieux. Les traducteurs de documents en ligne traitent un fichier à la fois, perdent souvent
-la mise en page et imposent leur moteur. [À CONFIRMER : le besoin personnel ou client qui a déclenché le projet]
+Lire un livre sans DRM, un rapport en PDF plein de figures ou un article web dans une autre langue que celle de sa
+publication reste laborieux. Les traducteurs de documents en ligne traitent un fichier à la fois, perdent souvent la
+mise en page et imposent leur moteur. [À CONFIRMER : le besoin personnel ou client qui a déclenché le projet]
 
-Les LLM traduisent bien mieux qu'il y a quelques années, y compris en local. Mais coller un chapitre dans une
-conversation ne fait pas un livre traduit.
+Les LLM traduisent bien mieux qu'il y a quelques années, y compris en local. Mais entre une conversation et un livre
+de 400 pages, il manque tout le reste.
 
-## Pourquoi c'est plus difficile qu'il n'y paraît
+## Quatre façons de rater une traduction de 400 pages
 
-**La structure est fragile.** Un EPUB mélange paragraphes, titres, appels de notes, code et légendes d'images. Un
-PDF n'a pas de paragraphes du tout, seulement des blocs de texte sur des pages. Un fichier SRT impose de garder les
-numéros et les horaires intacts.
+**Casser la structure.** Un EPUB mélange paragraphes, titres, appels de notes, code et légendes d'images. Un PDF n'a
+même pas de paragraphes, seulement des blocs de texte posés sur des pages. Un fichier SRT impose de garder les numéros
+et les horaires intacts.
 
-**Les longues traductions s'interrompent.** Sur des centaines de pages, il y aura une coupure réseau, un quota
+**Tout perdre à la première coupure.** Sur des centaines de pages, il y aura forcément une coupure réseau, un quota
 dépassé ou un refus ponctuel du modèle. Recommencer depuis le début coûte du temps et de l'argent.
 
-**La cohérence se perd entre les requêtes.** Chaque requête ignore les précédentes : un nom propre ou un terme
-technique peut changer de traduction d'un chapitre à l'autre.
+**Perdre le fil.** Chaque requête ignore les précédentes : un nom propre ou un terme technique peut changer de
+traduction d'un chapitre à l'autre.
 
-**Aucun modèle ne gagne partout.** Un modèle local est gratuit et privé, une API est souvent meilleure ou plus
-rapide, un service spécialisé comme DeepL excelle sur certaines paires de langues. Il faut pouvoir choisir.
+**S'enfermer dans un modèle.** Un modèle local est gratuit et privé, une API est souvent meilleure ou plus rapide, un
+service spécialisé comme DeepL excelle sur certaines paires de langues. Il faut pouvoir choisir.
 
-## Les pistes écartées
+## Ce qui ne passait pas à l'échelle
 
 | Option | Pourquoi je l'ai écartée |
 |---|---|
@@ -77,7 +78,7 @@ rapide, un service spécialisé comme DeepL excelle sur certaines paires de lang
 | Un service de traduction de documents en ligne | Un seul moteur, mise en page souvent dégradée, documents envoyés à un tiers |
 | Un script lié à une seule API | Impossible de comparer ou de basculer vers un modèle local |
 
-## L'architecture retenue
+## Quatre briques qui ne se marchent pas dessus
 
 ```text
 fichier ─► format (EPUB, PDF, TXT, MD, SRT, web) ─► passages
@@ -89,29 +90,23 @@ fichier ─► format (EPUB, PDF, TXT, MD, SRT, web) ─► passages
                                        format ─► document reconstruit (traduit ou bilingue)
 ```
 
-**Les formats** savent extraire des passages traduisibles et reconstruire le document : balises choisies pour
-l'EPUB, images replacées dans le PDF, horaires conservés dans le SRT, code laissé intact dans le Markdown.
+**Les formats** savent extraire des passages traduisibles et reconstruire le document : balises choisies pour l'EPUB,
+images replacées dans le PDF, horaires conservés dans le SRT, code laissé intact dans le Markdown.
 
-**Le moteur** regroupe les paragraphes par bloc ou par nombre de tokens, envoie plusieurs requêtes en parallèle et
-peut joindre au modèle les derniers paragraphes traduits pour garder le ton et les noms cohérents.
+**Le moteur** regroupe les paragraphes par bloc ou par nombre de tokens, envoie plusieurs requêtes en parallèle et peut
+joindre au modèle les derniers paragraphes traduits, pour que le ton et les noms restent cohérents.
 
 **Le cache** enregistre chaque passage dès qu'il est traduit. Relancer la même commande reprend là où on s'était
-arrêté ; une option permet de retraduire un seul passage puis de reconstruire tout le fichier depuis le cache.
+arrêté ; une option permet de retraduire un seul passage, puis de reconstruire tout le fichier depuis le cache.
 
-**Les traducteurs** partagent une même interface. Ollama est le service par défaut, en local et sans clé. Tout
-serveur compatible OpenAI (LM Studio, vLLM, une passerelle d'entreprise) se déclare dans un simple fichier JSON. Pour
-les gros volumes, l'API Batch d'OpenAI divise le coût par deux.
+**Les traducteurs** partagent une même interface. Ollama est le service par défaut, en local et sans clé. Tout serveur
+compatible OpenAI (LM Studio, vLLM, une passerelle d'entreprise) se déclare dans un simple fichier JSON. Pour les gros
+volumes, l'API Batch d'OpenAI divise le coût par deux.
 
 ## Ce que ça a donné
 
 Stridon est publié en version 1.0 sur GitHub, avec une documentation en français, anglais et chinois, un guide
-d'architecture qui explique comment ajouter un service ou un format, des tests automatisés et une image Docker. Le
-développement s'est fait en agentic coding avec Claude Code.
+d'architecture qui explique comment ajouter un service ou un format, des tests automatisés et une image Docker. Je
+l'ai développé en agentic coding.
 
 [À CONFIRMER : volume déjà traduit, modèle local préféré, temps typique pour un livre.]
-
-## Ce que je referais différemment
-
-Le choix du modèle reste empirique : Stridon permet de traduire un même texte avec plusieurs services, mais ne mesure
-pas la qualité lui-même. C'est la limite de l'outil aujourd'hui ; le correcteur de copies que j'ai construit ensuite
-pose justement la question de la mesure avec un banc d'essai.
