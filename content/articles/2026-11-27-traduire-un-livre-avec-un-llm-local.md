@@ -15,7 +15,7 @@ constraints:
   - "Reprendre une traduction interrompue sans repayer ce qui est déjà traduit"
   - "Garder les noms et le ton cohérents d'un chapitre à l'autre"
 stack: [Python, Ollama, Claude, OpenAI, PyMuPDF, BeautifulSoup, Docker, Claude Code]
-outcome: "Un outil publié en version 1.0 sur GitHub, avec documentation en français, anglais et chinois, tests automatisés et image Docker. [À CONFIRMER : volume traduit, modèle local préféré, temps pour un livre]"
+outcome: "Un outil publié en version 1.0 sur GitHub, avec documentation en français, anglais et chinois, tests automatisés et image Docker. Avec Aya en local, un livre se traduit en une nuit."
 faq:
   - q: "Peut-on traduire un livre avec un LLM local gratuit ?"
     a: "Oui. Stridon utilise par défaut Ollama sur la machine de l'utilisateur, sans clé ni coût. La même commande fonctionne avec Claude, GPT, Gemini, Mistral, DeepL ou Google Traduction en changeant une option, ce qui permet de comparer la qualité sur un même texte."
@@ -109,4 +109,4 @@ Stridon est publié en version 1.0 sur GitHub, avec une documentation en frança
 d'architecture qui explique comment ajouter un service ou un format, des tests automatisés et une image Docker. Je
 l'ai développé en agentic coding.
 
-[À CONFIRMER : volume déjà traduit, modèle local préféré, temps typique pour un livre.]
+Mon modèle local préféré : Aya, en 8 ou 32 milliards de paramètres. Pour un livre, il faut compter une nuit.

@@ -15,7 +15,7 @@ constraints:
   - "Des textes en français, au « vous », pour des élèves de 14-15 ans"
   - "Données d'élèves mineurs : rien ne doit être versionné ni exposé"
 stack: [Python, Jinja2, WeasyPrint, python-docx, Ollama, YAML, Claude Code]
-outcome: "Les 72 copies du premier devoir corrigées : une correction PDF et Word par élève, une fiche « Retour à la classe » anonyme, un bilan par classe et un fichier de notes. Une contestation se traite en une minute environ. [À CONFIRMER : temps passé avant / après, retour de la professeure]"
+outcome: "Les 72 copies du premier devoir corrigées : une correction PDF et Word par élève, une fiche « Retour à la classe » anonyme, un bilan par classe et un fichier de notes. Une contestation se traite en une minute environ. Une semaine de correction ramenée à 15 minutes, et une professeure qui a adopté l'outil tout de suite."
 faq:
   - q: "Peut-on laisser un LLM noter des copies ?"
     a: "Pas seul. Dans ce projet, le modèle attribue des points critère par critère et explique les fautes, mais le total est calculé par le programme, le critère de longueur est compté mécaniquement et chaque faute citée est vérifiée dans le texte de l'élève. La professeure relit et peut corriger une note en une ligne de fichier."
@@ -118,4 +118,5 @@ Les 72 copies du premier devoir ont été corrigées : une correction PDF et Wor
 d'une classe prêtes à imprimer, une fiche retour anonyme, un bilan par classe et un fichier de notes critère par
 critère. La passerelle vers les modèles locaux et le banc d'essai sont en place.
 
-[À CONFIRMER : temps de correction avant / après, résultats du banc d'essai sur les modèles locaux, retour de la professeure.]
+La correction d'un devoir prenait une semaine ; elle prend maintenant 15 minutes. La professeure a adopté l'outil
+directement. Le banc d'essai sur les modèles locaux, lui, n'a pas encore tourné.
