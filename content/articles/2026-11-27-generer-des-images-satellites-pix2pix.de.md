@@ -8,7 +8,7 @@ tags: [Computer Vision, KI-Architektur]
 keywords: [Pix2Pix, bedingtes GAN, U-Net, PatchGAN, Satellitenbild, Inria Aerial Image Labeling, PSNR]
 tldr: "Pix2Pix lernt die Zuordnung zwischen einer Gebäudemaske und dem echten Satellitenbild. Die meiste Arbeit steckt nicht im – bekannten – Netz, sondern in allem drumherum: Kacheln zuschneiden, früher Abbruch anhand des PSNR, fortsetzbares Training, Architektur aus dem Checkpoint erkennen."
 problem: "Aus einer einfachen Binärkarte, die zeigt, wo Gebäude stehen, ein plausibles Satellitenbild erzeugen."
-context: "Projekt des Moduls RCP211, in Python, trainiert auf dem öffentlichen Datensatz Inria Aerial Image Labeling."
+context: "Ausbildungsprojekt, in Python, trainiert auf dem öffentlichen Datensatz Inria Aerial Image Labeling."
 constraints:
   - "Bilder und Masken Kachel für Kachel gepaart"
   - "Langes Training, das unterbrochen und fortgesetzt werden kann"
@@ -24,7 +24,7 @@ faq:
   - q: "Wann sollte man das Training eines GAN beenden?"
     a: "Die Verluste eines GAN schwanken und zeigen nicht klar, wann das Modell gut ist. Dieses Projekt misst den PSNR alle fünf Epochen auf einem Validierungsdatensatz und beendet das Training nach zwanzig Validierungen ohne Verbesserung – das beste Modell bleibt erhalten."
 ---
-Für das Modul RCP211 habe ich ein bedingtes GAN vom Typ Pix2Pix trainiert, das eine binäre Gebäudekarte in ein
+Im Rahmen einer Weiterbildung habe ich ein bedingtes GAN vom Typ Pix2Pix trainiert, das eine binäre Gebäudekarte in ein
 Satellitenbild verwandelt. Das Netz ist klassisch: ein U-Net-Generator gegen einen PatchGAN-Diskriminator. Die
 eigentliche Arbeit steckte in allem drumherum: Vorbereitung der Kacheln, Abbruchkriterium, fortsetzbares Training und
 Erzeugung aus einem handgezeichneten Plan.

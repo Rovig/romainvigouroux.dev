@@ -8,7 +8,7 @@ tags: [Computer vision, AI architecture]
 keywords: [Pix2Pix, conditional GAN, U-Net, PatchGAN, satellite image, Inria Aerial Image Labeling, PSNR]
 tldr: "Pix2Pix learns the mapping between a building mask and the real satellite image. Most of the work isn't the network, which is well known, but everything around it: tile slicing, early stopping on PSNR, resumable training, detecting the architecture from the checkpoint."
 problem: "Producing a plausible satellite image from a simple binary map showing where the buildings are."
-context: "Project for the RCP211 module, in Python, trained on the public Inria Aerial Image Labeling dataset."
+context: "Training project, in Python, trained on the public Inria Aerial Image Labeling dataset."
 constraints:
   - "Images and masks paired tile by tile"
   - "Long training that must be interruptible and resumable"
@@ -24,7 +24,7 @@ faq:
   - q: "When should you stop training a GAN?"
     a: "GAN losses oscillate and don't clearly tell you when the model is good. This project measures PSNR on a validation set every five epochs and stops training after twenty validations without improvement, keeping the best model."
 ---
-For the RCP211 module, I trained a Pix2Pix-style conditional GAN that turns a binary building map into a satellite
+As part of a training course, I trained a Pix2Pix-style conditional GAN that turns a binary building map into a satellite
 image. The network is classic: a U-Net generator against a PatchGAN discriminator. The real work went into everything
 around it: tile preparation, the stopping criterion, resumable training and generation from a hand-drawn map.
 

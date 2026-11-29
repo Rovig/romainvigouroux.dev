@@ -8,7 +8,7 @@ tags: [Vision par ordinateur, Architecture IA]
 keywords: [Pix2Pix, GAN conditionnel, U-Net, PatchGAN, image satellite, Inria Aerial Image Labeling, PSNR]
 tldr: "Pix2Pix apprend la correspondance entre un masque de bâtiments et l'image satellite réelle. L'essentiel du travail n'est pas le réseau, déjà connu, mais tout ce qui l'entoure : découpage des tuiles, arrêt précoce sur le PSNR, reprise d'entraînement, détection de l'architecture depuis le checkpoint."
 problem: "Produire une image satellite plausible à partir d'une simple carte binaire indiquant où se trouvent les bâtiments."
-context: "Projet du module RCP211, en Python, entraîné sur le jeu de données public Inria Aerial Image Labeling."
+context: "Projet de formation, en Python, entraîné sur le jeu de données public Inria Aerial Image Labeling."
 constraints:
   - "Images et masques appariés tuile par tuile"
   - "Entraînement long, qui doit pouvoir être interrompu et repris"
@@ -37,7 +37,7 @@ linkedin_post: |
 
   #ComputerVision #DeepLearning #ArchitectureIA
 ---
-Pour le module RCP211, j'ai entraîné un GAN conditionnel de type Pix2Pix qui transforme une carte binaire de
+Dans le cadre d'une formation, j'ai entraîné un GAN conditionnel de type Pix2Pix qui transforme une carte binaire de
 bâtiments en image satellite. Le réseau est classique : un générateur U-Net face à un discriminateur PatchGAN. Le vrai
 travail a porté sur tout ce qui l'entoure : préparation des tuiles, critère d'arrêt, reprise d'entraînement et
 génération à partir d'un plan dessiné à la main.
