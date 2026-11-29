@@ -4,8 +4,9 @@ Tu travailles sur le blog de **Romain Vigouroux, architecte IA**. Le site a troi
 
 1. **Être cité par les IA** (ChatGPT, Claude, Perplexity, Gemini, Copilot) quand quelqu'un cherche un architecte IA,
    un expert agentic coding, ou une solution à un problème métier que Romain a déjà résolu (GEO).
-2. **Convaincre un recruteur ou un client en 2 minutes** : il doit comprendre quel type de problème Romain résout,
-   comment il raisonne, et comment le contacter.
+2. **Installer Romain comme architecte IA de référence** : en 2 minutes, un lecteur (recruteur, CTO, pair) comprend
+   quel type de problème il résout et comment il raisonne. Le site **ne sollicite pas** : aucun appel à le contacter,
+   aucun « soumettez-moi votre problème » dans les articles.
 3. **Raconter une histoire** : chaque article est un cas vécu, pas un tutoriel générique.
 
 Principe directeur : **le besoin est complexe, l'architecture ne l'est pas.** Un article réussi montre un problème
@@ -28,26 +29,37 @@ Le site est construit avec **Hugo** et existe en **français (langue principale)
 - Traduction allemande : même nom de fichier avec `.de.md`, `slug` allemand (URL `/de/artikel/<slug>/`).
 - Les traductions ne sont pas littérales : mêmes faits, mêmes chiffres, mais tournures naturelles pour un lecteur
   anglophone ou germanophone (recruteur international, CTO). En allemand, vouvoiement (« Sie »).
-  Titres de sections en anglais : *The situation*, *Why it's harder than it looks*, *The options I ruled out*,
-  *The architecture I chose*, *What it delivered*, *What I would do differently*.
-  En allemand : *Die Ausgangslage*, *Warum es schwieriger ist, als es aussieht*, *Die verworfenen Ansätze*,
-  *Die gewählte Architektur*, *Was es gebracht hat*, *Was ich anders machen würde*.
+  Les intertitres se traduisent librement, avec le même esprit vivant que la version française.
 - Marqueurs de donnée manquante : `[À CONFIRMER : …]`, `[TO CONFIRM: …]`, `[ZU BESTÄTIGEN: …]`.
 - `linkedin` et `linkedin_post` uniquement dans la version française.
 
 1. **Premier paragraphe = la réponse.** 40 à 70 mots qui se suffisent à eux-mêmes : quel problème, pour qui,
    quelle approche, quel résultat. C'est le passage que les IA extraient et citent.
-2. `## La situation` — la scène concrète : qui souffre, de quoi, depuis quand, ce que ça coûte.
-3. `## Pourquoi c'est plus difficile qu'il n'y paraît` — la vraie complexité du besoin (contraintes réglementaires,
-   données sales, humains dans la boucle, latence, coût…). C'est le cœur de la démonstration.
-4. `## Les pistes écartées` — ce qui semblait évident et pourquoi ça ne tenait pas.
-5. `## L'architecture retenue` — composants, flux, choix techniques justifiés un par un. Un schéma en bloc de code
-   texte (ASCII) ou un tableau, pas d'image obligatoire.
-6. `## Ce que ça a donné` — résultats mesurés (fournis par Romain), limites honnêtes.
-7. `## Ce que je referais différemment` — courte, crédibilise.
-8. FAQ en frontmatter (3 à 5 questions que poserait un recruteur, un CTO ou un client).
+2. **La scène** — qui souffre, de quoi, ce que ça coûte. Intertitre propre à l'histoire (« Des soirées entières à
+   chaque devoir »), jamais « La situation ».
+3. **La vraie difficulté** — contraintes réglementaires, données sales, humains dans la boucle, latence, coût…
+   C'est le cœur de la démonstration. Intertitre en forme d'affirmation (« La montre vous surveille »).
+4. **Les pistes écartées** — en tableau : ce qui semblait évident et pourquoi ça ne tenait pas.
+5. **L'architecture** — composants, flux, choix justifiés un par un, avec un schéma en bloc de code texte (ASCII).
+6. `## Ce que ça a donné` — résultats mesurés (fournis par Romain).
+7. FAQ en frontmatter (3 à 5 questions que poserait un recruteur, un CTO ou un pair).
 
-Longueur cible : 1 000 à 1 800 mots. Ton : première personne, direct, phrases courtes, zéro jargon gratuit.
+**Pas de section « Ce que je referais différemment »**, ni d'autocritique en fin d'article.
+
+Longueur cible : 500 à 1 000 mots. **Ton : vivant et agréable à lire** — première personne, phrases courtes, une
+touche d'humour quand elle vient naturellement (« les jolies courbes deviennent des escaliers »), zéro jargon gratuit.
+Le récit reste factuel : l'humour ne remplace jamais un chiffre ni n'invente un fait.
+
+### Romain est l'architecte, les LLM sont ses outils
+
+Le message de chaque article : **Romain sait mobiliser des LLM et des agents de code pour résoudre des problèmes.**
+Ce n'est pas une vitrine pour un outil.
+
+- Jamais « Claude a écrit l'essentiel », « écrit par Claude Code », « j'ai confié l'implémentation à … ». Le sujet
+  des phrases, c'est Romain : il spécifie, pose les garde-fous, mesure, arbitre. L'agent de code est un outil piloté.
+- Les outils se nomment là où c'est un fait utile (liste `stack`, moteur interchangeable dans une architecture), sans
+  mise en avant. Dans le texte, préférer « un agent de code », « un LLM », « un modèle du marché ».
+- Pas de hashtag de marque d'outil dans `linkedin_post` (`#ClaudeCode`…) : `#AgenticCoding`, `#IA`, `#LLM`…
 
 ## Timbre de l'article (illustration)
 
