@@ -4,7 +4,7 @@
 {{- $websiteID := printf "%s#website" site.Home.Permalink -}}
 {{- $about := site.GetPage "/a-propos" -}}
 {{- $person := dict "@type" "Person" "@id" $personID "name" site.Params.author "url" (printf "%s/" $base) "jobTitle" site.Params.jobTitle "sameAs" site.Params.sameAs -}}
-{{- $personFull := merge $person (dict "description" site.Params.bio "knowsAbout" site.Params.knowsAbout "email" (printf "mailto:%s" site.Params.email) "image" (absURL site.Params.image) "homeLocation" (dict "@type" "Country" "name" site.Params.location)) -}}
+{{- $personFull := merge $person (dict "description" site.Params.bio "knowsAbout" site.Params.knowsAbout "image" (absURL site.Params.image) "homeLocation" (dict "@type" "Country" "name" site.Params.location)) -}}
 {{- with $about }}{{ $personFull = merge $personFull (dict "mainEntityOfPage" .Permalink) }}{{ end -}}
 
 {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" (i18n "home") "item" site.Home.Permalink) -}}

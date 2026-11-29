@@ -71,7 +71,6 @@
         {{- end }}
         <div>
           <p><strong>{{ site.Params.author }}</strong> — {{ site.Params.bio }}</p>
-          {{ with site.GetPage "/contact" }}<p><a class="btn" href="{{ .RelPermalink }}">{{ site.Params.cta }}</a></p>{{ end }}
         </div>
       </section>
 

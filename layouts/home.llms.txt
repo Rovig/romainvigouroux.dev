@@ -3,7 +3,7 @@
 > {{ site.Params.bio }}
 
 {{ i18n "what_i_do" }}: {{ delimit site.Params.knowsAbout ", " }}.
-{{ i18n "contact" }}: {{ site.Params.email }} — LinkedIn: {{ site.Params.linkedin }}
+LinkedIn: {{ site.Params.linkedin }}
 Full text in one file: {{ site.Home.Permalink }}llms-full.txt
 Other languages:
 {{- range hugo.Sites }}{{ if ne .Language.Lang site.Language.Lang }}

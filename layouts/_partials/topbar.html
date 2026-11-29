@@ -5,7 +5,6 @@
       {{- with site.GetPage "/articles" }}<a href="{{ .RelPermalink }}">{{ lower (i18n "articles") }}</a>{{ end }}
       {{- with site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">{{ lower (i18n "topics") }}</a>{{ end }}
       {{- with site.GetPage "/a-propos" }}<a href="{{ .RelPermalink }}">{{ lower (i18n "about") }}</a>{{ end }}
-      {{- with site.GetPage "/contact" }}<a href="{{ .RelPermalink }}">{{ lower (i18n "contact") }}</a>{{ end }}
     </nav>
     {{- $page := .page }}
     <p class="lang-switch">
