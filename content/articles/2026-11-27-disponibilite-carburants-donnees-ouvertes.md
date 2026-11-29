@@ -2,7 +2,7 @@
 title: "Voir les ruptures de carburant autour de soi avec les données ouvertes de l'État"
 description: "Un widget macOS qui affiche sur une carte IGN la disponibilité et le prix des carburants, à partir du flux officiel mis à jour toutes les 10 minutes, sans clé API ni dépendance."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: disponibilite-carburants-donnees-ouvertes
 tags: [Données ouvertes, Architecture logicielle, Agentic coding]
 keywords: [prix des carburants, open data, data.economie.gouv.fr, IGN, Übersicht, Node.js, architecture hexagonale]
@@ -46,7 +46,8 @@ est dans la séparation stricte entre les données, la logique et l'affichage.
 
 Avant de prendre la voiture, la question n'est pas seulement « où est-ce le moins cher ? » mais « où reste-t-il le
 carburant que je veux ? ». Les sites officiels répondent station par station. Le widget, lui, répond d'un coup d'œil,
-directement sur le bureau. [À CONFIRMER : contexte qui a motivé le projet]
+directement sur le bureau. L'idée : répondre à un besoin sur le moment, et
+montrer que je sais livrer une réponse contre la montre.
 
 ## Des données ouvertes… avec leurs trous
 

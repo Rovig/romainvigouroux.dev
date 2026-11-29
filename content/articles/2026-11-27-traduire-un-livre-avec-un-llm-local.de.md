@@ -2,7 +2,7 @@
 title: "Ein ganzes Buch mit einem lokalen LLM oder jeder beliebigen API übersetzen"
 description: "Stridon übersetzt EPUBs, bebilderte PDFs, Untertitel und Webartikel mit Ollama, Claude, GPT oder DeepL – unter Beibehaltung der Dokumentstruktur und mit Fortsetzung an der Stelle, an der es aufgehört hat."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: ein-buch-mit-einem-lokalen-llm-uebersetzen
 tags: [Lokale LLMs, KI-Architektur, Agentic Coding]
 keywords: [maschinelle Übersetzung, Ollama, LLM, EPUB, PDF, Open Source, KI-Architektur]
@@ -35,8 +35,7 @@ einem lokalen Modell über Ollama oder rund fünfzehn Diensten übersetzt und do
 
 Ein DRM-freies Buch, einen PDF-Bericht voller Abbildungen oder einen Webartikel in einer anderen als der
 Veröffentlichungssprache zu lesen, bleibt mühsam. Online-Dokumentübersetzer verarbeiten eine Datei nach der anderen,
-verlieren oft das Layout und schreiben ihre eigene Engine vor. [ZU BESTÄTIGEN: der private oder Kundenbedarf, der das
-Projekt ausgelöst hat]
+verlieren oft das Layout und schreiben ihre eigene Engine vor. Der Bedarf war zunächst mein eigener.
 
 LLMs übersetzen heute viel besser als noch vor wenigen Jahren, auch lokal. Doch zwischen einem Chat und einem Buch mit
 400 Seiten fehlt alles andere.

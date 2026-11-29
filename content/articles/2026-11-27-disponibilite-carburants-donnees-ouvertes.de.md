@@ -2,7 +2,7 @@
 title: "Kraftstoffengpässe in der Umgebung sehen – mit den offenen Daten des französischen Staates"
 description: "Ein macOS-Widget, das Verfügbarkeit und Preise von Kraftstoffen auf einer IGN-Karte anzeigt – aus dem amtlichen Datenstrom, der alle 10 Minuten aktualisiert wird, ohne API-Schlüssel und ohne Abhängigkeiten."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: kraftstoffverfuegbarkeit-open-data
 tags: [Open Data, Softwarearchitektur, Agentic Coding]
 keywords: [Kraftstoffpreise, Open Data, data.economie.gouv.fr, IGN, Übersicht, Node.js, hexagonale Architektur]
@@ -33,7 +33,8 @@ der eigentliche Wert liegt in der strikten Trennung von Daten, Logik und Anzeige
 
 Vor der Fahrt lautet die Frage nicht nur „Wo ist es am billigsten?“, sondern „Wo gibt es den Kraftstoff, den ich
 brauche, überhaupt noch?“. Die amtlichen Websites antworten Tankstelle für Tankstelle. Das Widget antwortet auf einen
-Blick, direkt auf dem Schreibtisch. [ZU BESTÄTIGEN: Anlass für das Projekt]
+Blick, direkt auf dem Schreibtisch. Die Idee: einen Bedarf sofort decken und zeigen, dass
+ich unter Zeitdruck eine Lösung liefern kann.
 
 ## Offene Daten … mit ihren Lücken
 

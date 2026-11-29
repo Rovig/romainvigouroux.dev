@@ -2,7 +2,7 @@
 title: "Traduire un livre entier avec un LLM local ou n'importe quelle API"
 description: "Stridon traduit EPUB, PDF illustrés, sous-titres et articles web avec Ollama, Claude, GPT ou DeepL, en gardant la structure du document et en reprenant là où il s'est arrêté."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: traduire-un-livre-avec-un-llm-local
 tags: [LLM local, Architecture IA, Agentic coding]
 keywords: [traduction automatique, Ollama, LLM, EPUB, PDF, open source, architecture IA]
@@ -50,7 +50,7 @@ local via Ollama ou une quinzaine de services, et qui reprend là où il s'est a
 
 Lire un livre sans DRM, un rapport en PDF plein de figures ou un article web dans une autre langue que celle de sa
 publication reste laborieux. Les traducteurs de documents en ligne traitent un fichier à la fois, perdent souvent la
-mise en page et imposent leur moteur. [À CONFIRMER : le besoin personnel ou client qui a déclenché le projet]
+mise en page et imposent leur moteur. Le besoin, au départ, était le mien.
 
 Les LLM traduisent bien mieux qu'il y a quelques années, y compris en local. Mais entre une conversation et un livre
 de 400 pages, il manque tout le reste.

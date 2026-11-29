@@ -2,7 +2,7 @@
 title: "Seeing fuel shortages nearby with French government open data"
 description: "A macOS widget showing fuel availability and prices on an IGN map, from the official feed updated every 10 minutes, with no API key and no dependency."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: fuel-availability-open-data
 tags: [Open data, Software architecture, Agentic coding]
 keywords: [fuel prices, open data, data.economie.gouv.fr, IGN, Übersicht, Node.js, hexagonal architecture]
@@ -33,7 +33,7 @@ display.
 
 Before getting in the car, the question isn't only "where is it cheapest?" but "where is the fuel I need still
 available?". The official sites answer one station at a time. The widget answers at a glance, right on the desktop.
-[TO CONFIRM: what prompted the project]
+The idea was to meet a need on the spot, and to show I can deliver an answer against the clock.
 
 ## Open data… with its own gaps
 
