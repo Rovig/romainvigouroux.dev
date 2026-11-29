@@ -3,6 +3,7 @@ title: "Showing up in AI answers with a blog on a Raspberry Pi"
 description: "How I make my AI architect expertise readable by ChatGPT, Claude and Perplexity with a self-hosted static site, measured every week."
 date: 2026-11-27
 lastmod: 2026-11-28
+draft: true  # masqué pour le moment
 slug: showing-up-in-ai-answers
 tags: [GEO, AI architecture, Agentic coding]
 keywords: [GEO, generative engine optimization, llms.txt, AI architect, Raspberry Pi]

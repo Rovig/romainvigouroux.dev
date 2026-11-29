@@ -3,6 +3,7 @@ title: "Exister dans les réponses des IA avec un blog sur Raspberry Pi"
 description: "Comment je rends mon expertise d'architecte IA lisible par ChatGPT, Claude et Perplexity avec un site statique auto-hébergé, mesuré chaque semaine."
 date: 2026-11-27
 lastmod: 2026-11-28
+draft: true  # masqué pour le moment
 slug: exister-dans-les-reponses-des-ia
 tags: [GEO, Architecture IA, Agentic coding]
 keywords: [GEO, generative engine optimization, llms.txt, architecte IA, Raspberry Pi]

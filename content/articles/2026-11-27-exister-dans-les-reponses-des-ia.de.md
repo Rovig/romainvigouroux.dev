@@ -3,6 +3,7 @@ title: "In KI-Antworten sichtbar werden – mit einem Blog auf dem Raspberry Pi"
 description: "Wie ich meine Expertise als KI-Architekt für ChatGPT, Claude und Perplexity lesbar mache: mit einer selbst gehosteten statischen Website, die jede Woche gemessen wird."
 date: 2026-11-27
 lastmod: 2026-11-28
+draft: true  # masqué pour le moment
 slug: in-ki-antworten-sichtbar-werden
 tags: [GEO, KI-Architektur, Agentic Coding]
 keywords: [GEO, Generative Engine Optimization, llms.txt, KI-Architekt, Raspberry Pi]
