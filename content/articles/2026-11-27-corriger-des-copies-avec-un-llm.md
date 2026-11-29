@@ -2,7 +2,7 @@
 title: "Corriger 72 copies d'anglais avec un LLM, sans lui confier la note"
 description: "Un correcteur de copies où l'IA repère et explique les fautes, mais où le code calcule la note, vérifie chaque citation et protège les données d'élèves mineurs."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: corriger-des-copies-avec-un-llm
 tags: [Architecture IA, Agentic coding, LLM local]
 keywords: [correction automatique, LLM, Ollama, RGPD, éducation, sortie structurée JSON, architecture IA]
@@ -15,7 +15,7 @@ constraints:
   - "Des textes en français, au « vous », pour des élèves de 14-15 ans"
   - "Données d'élèves mineurs : rien ne doit être versionné ni exposé"
 stack: [Python, Jinja2, WeasyPrint, python-docx, Ollama, YAML, Claude Code]
-outcome: "Les 72 copies du devoir « Yearbook » corrigées : une correction PDF et Word par élève, une fiche « Retour à la classe » anonyme, un bilan par classe et un fichier de notes. Une contestation se traite en une minute environ. [À CONFIRMER : temps passé avant / après, retour de la professeure]"
+outcome: "Les 72 copies du premier devoir corrigées : une correction PDF et Word par élève, une fiche « Retour à la classe » anonyme, un bilan par classe et un fichier de notes. Une contestation se traite en une minute environ. [À CONFIRMER : temps passé avant / après, retour de la professeure]"
 faq:
   - q: "Peut-on laisser un LLM noter des copies ?"
     a: "Pas seul. Dans ce projet, le modèle attribue des points critère par critère et explique les fautes, mais le total est calculé par le programme, le critère de longueur est compté mécaniquement et chaque faute citée est vérifiée dans le texte de l'élève. La professeure relit et peut corriger une note en une ligne de fichier."
@@ -52,8 +52,7 @@ Pour chaque devoir d'expression écrite, la professeure veut rendre bien plus qu
 leur correction, une explication, des exercices tirés des phrases mêmes de l'élève, et un bilan de classe. Sur
 trois classes de troisième, ce niveau de détail se paie en soirées.
 
-Le premier devoir passé à la machine s'appelait « Yearbook » : 72 copies, tapées ou manuscrites, de niveau A1 à B1
-du CECRL.
+Le premier devoir passé à la machine comptait 72 copies, tapées ou manuscrites, de niveau A1 à B1 du CECRL.
 
 ## « Corrige et note », la pire consigne possible
 
@@ -115,7 +114,7 @@ professeure note elle-même dix copies, qui serviront d'étalon à tous les cand
 
 ## Ce que ça a donné
 
-Les 72 copies du devoir « Yearbook » ont été corrigées : une correction PDF et Word par élève, toutes les corrections
+Les 72 copies du premier devoir ont été corrigées : une correction PDF et Word par élève, toutes les corrections
 d'une classe prêtes à imprimer, une fiche retour anonyme, un bilan par classe et un fichier de notes critère par
 critère. La passerelle vers les modèles locaux et le banc d'essai sont en place.
 

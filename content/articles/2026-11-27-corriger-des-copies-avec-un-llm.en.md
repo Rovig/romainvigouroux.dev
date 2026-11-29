@@ -2,7 +2,7 @@
 title: "Grading 72 English essays with an LLM, without letting it decide the grade"
 description: "An essay grader where AI finds and explains mistakes, while code computes the grade, checks every quote and protects minors' data."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: grading-essays-with-an-llm
 tags: [AI architecture, Agentic coding, Local LLM]
 keywords: [automated grading, LLM, Ollama, GDPR, education, structured JSON output, AI architecture]
@@ -15,7 +15,7 @@ constraints:
   - "Feedback in French, using the formal « vous », for 14-15-year-olds"
   - "Minors' data: nothing may be versioned or exposed"
 stack: [Python, Jinja2, WeasyPrint, python-docx, Ollama, YAML, Claude Code]
-outcome: "All 72 essays of the \"Yearbook\" assignment graded: a PDF and Word correction per student, an anonymous \"class feedback\" sheet, a per-class report and a grades file. A grade dispute takes about a minute. [TO CONFIRM: time spent before / after, teacher's feedback]"
+outcome: "All 72 essays of the first assignment graded: a PDF and Word correction per student, an anonymous \"class feedback\" sheet, a per-class report and a grades file. A grade dispute takes about a minute. [TO CONFIRM: time spent before / after, teacher's feedback]"
 faq:
   - q: "Can you let an LLM grade essays?"
     a: "Not on its own. In this project the model scores criterion by criterion and explains mistakes, but the program computes the total, counts the length criterion mechanically and checks every quoted mistake against the student's text. The teacher reviews and can change a grade with one line in a file."
@@ -36,8 +36,7 @@ For each writing assignment, the teacher wants to give back far more than a grad
 explained, exercises built from the student's own sentences, and a class report. Across three classes, that level of
 detail costs evenings.
 
-The first assignment run through the machine was called "Yearbook": 72 essays, typed or handwritten, from CEFR level
-A1 to B1.
+The first assignment run through the machine had 72 essays, typed or handwritten, from CEFR level A1 to B1.
 
 ## "Correct and grade": the worst possible prompt
 
@@ -99,7 +98,7 @@ herself, to serve as the yardstick for every candidate.
 
 ## What it delivered
 
-All 72 essays of the "Yearbook" assignment were graded: a PDF and Word correction per student, every correction for a
+All 72 essays of the first assignment were graded: a PDF and Word correction per student, every correction for a
 class ready to print, an anonymous feedback sheet, a per-class report and a grades file criterion by criterion. The
 gateway to local models and the benchmark are in place.
 

@@ -2,7 +2,7 @@
 title: "About Romain Vigouroux"
 slug: about
 description: "AI architect and agentic coding practitioner: background, areas of expertise and way of working."
-lastmod: 2026-11-27
+lastmod: 2026-11-29
 schema: profile
 ---
 **Romain Vigouroux is an AI architect.** He designs artificial intelligence architectures — agents, multi-agent
@@ -19,8 +19,14 @@ every day with tools such as Claude Code.
 
 ## Background
 
-[TO COMPLETE: 3 to 5 factual lines — roles, industries, years of experience, education, certifications.
-AI assistants reuse this paragraph as-is to introduce you: keep it precise and verifiable.]
+Romain Vigouroux is a Senior Delivery Manager and Applied AI Architect at SFEIR, which he joined in 2023 as a Senior
+Data Product Owner. He has 7 years of IT consulting for large accounts, including regulated sectors (banking,
+insurance, government ministries), after four years at Capgemini as a developer then Product Owner (2019–2023). He now
+manages 15 people across 7 accounts and leads AI pre-sales, from use-case scoping to proof of concept. He designed an
+agentic software factory that generates code, tests and documentation: in production for 3 to 8 developers, it saves
+20 to 70% of build time depending on the quality of the specifications. Education at the Cnam: bachelor's degree in
+computer science (2020), AI specialisation certificate (2026), engineering degree in information systems (thesis in
+progress); certified Claude Professional Architect (2026) and GCP Generative AI Leader (2025).
 
 ## Areas of expertise
 

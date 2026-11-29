@@ -2,7 +2,7 @@
 title: "72 Englisch-Aufsätze mit einem LLM korrigieren, ohne ihm die Note zu überlassen"
 description: "Ein Korrekturwerkzeug, bei dem die KI Fehler findet und erklärt, während der Code die Note berechnet, jedes Zitat prüft und die Daten minderjähriger Schüler schützt."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: aufsaetze-mit-einem-llm-korrigieren
 tags: [KI-Architektur, Agentic Coding, Lokale LLMs]
 keywords: [automatische Korrektur, LLM, Ollama, DSGVO, Bildung, strukturierte JSON-Ausgabe, KI-Architektur]
@@ -15,7 +15,7 @@ constraints:
   - "Texte auf Französisch, mit „vous“, für 14- bis 15-Jährige"
   - "Daten Minderjähriger: nichts darf versioniert oder offengelegt werden"
 stack: [Python, Jinja2, WeasyPrint, python-docx, Ollama, YAML, Claude Code]
-outcome: "Alle 72 Aufsätze der Arbeit „Yearbook“ korrigiert: eine PDF- und Word-Korrektur pro Schüler, ein anonymes Blatt „Rückmeldung an die Klasse“, eine Auswertung pro Klasse und eine Notendatei. Ein Einspruch ist in etwa einer Minute erledigt. [ZU BESTÄTIGEN: Zeitaufwand vorher / nachher, Rückmeldung der Lehrerin]"
+outcome: "Alle 72 Aufsätze der ersten Arbeit korrigiert: eine PDF- und Word-Korrektur pro Schüler, ein anonymes Blatt „Rückmeldung an die Klasse“, eine Auswertung pro Klasse und eine Notendatei. Ein Einspruch ist in etwa einer Minute erledigt. [ZU BESTÄTIGEN: Zeitaufwand vorher / nachher, Rückmeldung der Lehrerin]"
 faq:
   - q: "Kann man ein LLM Aufsätze benoten lassen?"
     a: "Nicht allein. In diesem Projekt vergibt das Modell Punkte Kriterium für Kriterium und erklärt die Fehler, aber die Summe berechnet das Programm, das Längenkriterium wird mechanisch gezählt und jeder zitierte Fehler im Schülertext geprüft. Die Lehrerin liest gegen und kann eine Note mit einer Zeile in einer Datei ändern."
@@ -37,8 +37,8 @@ Zu jeder schriftlichen Arbeit möchte die Lehrerin weit mehr als eine Note zurü
 Korrektur und Erklärung, Übungen aus den eigenen Sätzen des Schülers und eine Klassenauswertung. Bei drei Klassen kostet
 dieser Detailgrad Abende.
 
-Die erste Arbeit, die durch die Maschine lief, hieß „Yearbook“: 72 Aufsätze, getippt oder handschriftlich, auf
-GER-Niveau A1 bis B1.
+Die erste Arbeit, die durch die Maschine lief, umfasste 72 Aufsätze, getippt oder handschriftlich, auf GER-Niveau
+A1 bis B1.
 
 ## „Korrigiere und benote“ – der schlechteste Auftrag überhaupt
 
@@ -103,7 +103,7 @@ Kandidaten.
 
 ## Was es gebracht hat
 
-Alle 72 Aufsätze der Arbeit „Yearbook“ wurden korrigiert: eine PDF- und Word-Korrektur pro Schüler, alle Korrekturen
+Alle 72 Aufsätze der ersten Arbeit wurden korrigiert: eine PDF- und Word-Korrektur pro Schüler, alle Korrekturen
 einer Klasse druckfertig, ein anonymes Rückmeldeblatt, eine Auswertung pro Klasse und eine Notendatei Kriterium für
 Kriterium. Das Gateway zu lokalen Modellen und der Benchmark stehen.
 
