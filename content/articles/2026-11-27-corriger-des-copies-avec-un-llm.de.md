@@ -48,9 +48,6 @@ Kriterium erklären lassen.
 **Ein LLM erfindet.** Bitten Sie es, „diesen Aufsatz zu korrigieren“, und es findet manchmal Fehler, die es nicht gibt.
 Für einen 14-Jährigen ist ein falscher Fehler schlimmer als ein übersehener.
 
-**Der Ton zählt.** Alles, was an Schüler geht, ist auf Französisch und mit „vous“. Ein vom Modell eingeschmuggeltes
-„tu“ macht ein Dokument unbrauchbar.
-
 **Es sind Daten Minderjähriger.** Die Aufsätze tragen Namen und manchmal persönliche Angaben. Nichts darf versioniert
 werden, und langfristig sollte nichts die Schule verlassen.
 

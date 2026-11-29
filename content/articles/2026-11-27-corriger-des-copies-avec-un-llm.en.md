@@ -47,9 +47,6 @@ criterion.
 **An LLM makes things up.** Ask it to "correct this essay" and it will sometimes find mistakes that aren't there. For a
 14-year-old, a false mistake is worse than a missed one.
 
-**Tone matters.** Everything addressed to students is in French, using the formal « vous ». One informal « tu » slipped
-in by the model is enough to make a document unusable.
-
 **This is minors' data.** Essays carry names and sometimes personal details. Nothing may be versioned, and eventually
 nothing should leave the school.
 

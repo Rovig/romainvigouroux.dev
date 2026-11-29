@@ -63,9 +63,6 @@ critère.
 **Un LLM invente.** Demandez-lui « corrige cette copie » : il trouvera parfois des fautes qui n'existent pas. Pour un
 élève de 14 ans, une fausse faute est pire qu'une faute manquée.
 
-**Le ton compte.** Les textes destinés aux élèves sont en français et au « vous ». Un tutoiement glissé par le modèle
-suffit à rendre un document inutilisable.
-
 **Ce sont des données de mineurs.** Les copies portent des noms et parfois des éléments personnels. Rien ne doit être
 versionné, et à terme rien ne devrait quitter l'établissement.
 
