@@ -15,7 +15,7 @@ constraints:
   - "Logik ohne Anzeigeumgebung testbar"
   - "Den Wohnort nie in einem öffentlichen Repository veröffentlichen"
 stack: [Node.js, React (JSX), Übersicht, API prix-carburants, IGN-Géoplateforme, geo.api.gouv.fr, Claude Code]
-outcome: "Ein Desktop-Widget, das nahe Tankstellen oder eine gewählte Liste anzeigt – mit Verfügbarkeitspunkten, Preisen, interaktiver Karte, Suche nach Ort, Postleitzahl oder Tankstelle und einem Finder-Starter. [ZU BESTÄTIGEN: tatsächliche Nutzung, Anzahl der Nutzer]"
+outcome: "Ein Desktop-Widget, das nahe Tankstellen oder eine gewählte Liste anzeigt – mit Verfügbarkeitspunkten, Preisen, interaktiver Karte, Suche nach Ort, Postleitzahl oder Tankstelle und einem Finder-Starter. Bisher ein Nutzer: ich."
 faq:
   - q: "Wo findet man die Verfügbarkeit von Kraftstoffen in Frankreich in Echtzeit?"
     a: "Im Datensatz „Prix des carburants en France – flux instantané v2“ auf data.economie.gouv.fr unter der Licence Ouverte. Er nennt Preise und Engpässe Tankstelle für Tankstelle und wird alle zehn Minuten aktualisiert. Für die Abfrage ist kein Schlüssel nötig."
@@ -88,4 +88,4 @@ protokolliert jeden Start.
 Ein als Open Source auf GitHub veröffentlichtes Widget, mit Installationsanleitung, ausführlichem Entwurfsdokument und
 einer abhängigkeitsfreien Testsuite.
 
-[ZU BESTÄTIGEN: tatsächliche Nutzung, Rückmeldungen von Nutzern.]
+Bisher bin ich sein einziger Nutzer und greife darauf zurück, wann immer ich es brauche.

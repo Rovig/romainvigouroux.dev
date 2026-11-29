@@ -2,7 +2,7 @@
 title: "Agentic coding in Monkey C: a Hokusai watch face and a Morse transmitter for Garmin"
 description: "Two Connect IQ apps built with agentic coding in a niche language, under tight constraints on power, screen and hardware APIs."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: garmin-apps-monkey-c-agentic-coding
 tags: [Agentic coding, Connected devices]
 keywords: [Garmin, Connect IQ, Monkey C, watch face, Morse code, agentic coding, power budget]
@@ -15,7 +15,7 @@ constraints:
   - "Flashlight API missing on some models that do have a light"
   - "No sensitive data or key in the repository"
 stack: [Monkey C, Connect IQ SDK, Python, Open-Meteo Marine, SwiftUI, Claude Code]
-outcome: "A three-style watch face that uses about 7.7 ms of computation per second in low-power mode, against a limit of roughly 30 ms, with 10 automated tests; and a Morse transmitter with a catalogue of 75 CRR messages, an on-watch editor and an iPhone companion app. [TO CONFIRM: Connect IQ Store release, real-world LED tests]"
+outcome: "A three-style watch face that uses about 7.7 ms of computation per second in low-power mode, against a limit of roughly 30 ms, with 10 automated tests; and a Morse transmitter with a catalogue of 75 CRR messages, an on-watch editor and an iPhone companion app. LED tested on the watch; iPhone companion still to build, Connect IQ Store release to come."
 faq:
   - q: "Can you use a coding agent to program a Garmin watch?"
     a: "Yes, as long as it is kept on a short leash. For these two apps in Monkey C, the Connect IQ language, the agent worked with ways to check every step: builds for several watch models, unit tests, measurements in the simulator, and design documents written before the code."
@@ -104,6 +104,7 @@ of them.
 ## On the wrist
 
 A three-style watch face running on the fēnix 7, 7S and 7X with a measured power margin, and a complete Morse
-transmitter on the watch side, with its iPhone companion. Both repositories document their design and maintenance.
+transmitter on the watch side. Both repositories document their design and maintenance.
 
-[TO CONFIRM: Connect IQ Store release, LED tests on the watch, iPhone companion build.]
+The LED was tried on the real watch, and it works very well. Next step: building the iPhone companion; the Connect IQ
+Store release hasn't happened yet.

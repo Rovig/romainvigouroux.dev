@@ -2,7 +2,7 @@
 title: "Agentic Coding in Monkey C: ein Hokusai-Zifferblatt und ein Morse-Sender für Garmin"
 description: "Zwei Connect-IQ-Apps, per Agentic Coding in einer Nischensprache entwickelt – unter strengen Vorgaben für Energie, Display und Hardware-APIs."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: garmin-apps-monkey-c-agentic-coding
 tags: [Agentic Coding, Vernetzte Geräte]
 keywords: [Garmin, Connect IQ, Monkey C, Zifferblatt, Morsecode, Agentic Coding, Energiebudget]
@@ -15,7 +15,7 @@ constraints:
   - "Taschenlampen-API fehlt bei manchen Modellen, die eine Lampe haben"
   - "Keine sensiblen Daten oder Schlüssel im Repository"
 stack: [Monkey C, Connect IQ SDK, Python, Open-Meteo Marine, SwiftUI, Claude Code]
-outcome: "Ein Zifferblatt mit drei Stilen, das im Energiesparmodus etwa 7,7 ms Rechenzeit pro Sekunde braucht – bei einer Grenze von rund 30 ms –, mit 10 automatischen Tests; und ein Morse-Sender mit einem Katalog von 75 CRR-Meldungen, Editor auf der Uhr und iPhone-Begleit-App. [ZU BESTÄTIGEN: Veröffentlichung im Connect IQ Store, reale Tests der LED]"
+outcome: "Ein Zifferblatt mit drei Stilen, das im Energiesparmodus etwa 7,7 ms Rechenzeit pro Sekunde braucht – bei einer Grenze von rund 30 ms –, mit 10 automatischen Tests; und ein Morse-Sender mit einem Katalog von 75 CRR-Meldungen, Editor auf der Uhr und iPhone-Begleit-App. LED auf der Uhr getestet; iPhone-Begleit-App noch zu bauen, Veröffentlichung im Connect IQ Store folgt."
 faq:
   - q: "Kann man eine Garmin-Uhr mit einem Coding-Agenten programmieren?"
     a: "Ja, wenn man ihn eng führt. Bei diesen beiden Apps in Monkey C, der Sprache von Connect IQ, arbeitete der Agent mit Mitteln, jeden Schritt zu prüfen: Builds für mehrere Uhrenmodelle, Unit-Tests, Messungen im Simulator und Entwurfsdokumente, die vor dem Code entstanden."
@@ -105,6 +105,7 @@ hinzu, nie an ihre Stelle.
 ## Am Handgelenk
 
 Ein Zifferblatt mit drei Stilen, das auf fēnix 7, 7S und 7X mit gemessener Energiereserve läuft, und ein vollständiger
-Morse-Sender auf der Uhr samt iPhone-Begleiter. Beide Repositories dokumentieren Entwurf und Wartung.
+Morse-Sender auf der Uhr. Beide Repositories dokumentieren Entwurf und Wartung.
 
-[ZU BESTÄTIGEN: Veröffentlichung im Connect IQ Store, Tests der LED auf der Uhr, Build der iPhone-Begleit-App.]
+Die LED wurde auf der echten Uhr getestet und funktioniert sehr gut. Nächster Schritt: die iPhone-Begleit-App bauen;
+die Veröffentlichung im Connect IQ Store steht noch aus.

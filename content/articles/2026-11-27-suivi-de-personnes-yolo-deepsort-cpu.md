@@ -2,7 +2,7 @@
 title: "Spécifier avant de coder : suivre des personnes sur CPU avec YOLO11 et DeepSORT"
 description: "Un système de détection et de suivi de personnes sans GPU, conçu à partir d'une spécification technique précise (modules, configuration, contraintes) puis implémenté en agentic coding."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: suivi-de-personnes-yolo-deepsort-cpu
 tags: [Vision par ordinateur, Agentic coding]
 keywords: [YOLO11, DeepSORT, suivi multi-objets, MOT20, CPU, spécification, agentic coding]
@@ -15,7 +15,7 @@ constraints:
   - "Architecture imposée, un module par responsabilité"
   - "Fine-tuning possible sur le jeu de données MOT20"
 stack: [Python, YOLO11, DeepSORT, OpenCV, PyYAML, pytest, Claude Code]
-outcome: "Un outil en ligne de commande qui suit les personnes dans une vidéo ou depuis une webcam, avec identifiants et trajectoires dessinés, un script de fine-tuning sur MOT20 et des tests. [À CONFIRMER : FPS mesurés sur la machine utilisée, résultat obtenu au module]"
+outcome: "Un outil en ligne de commande qui suit les personnes dans une vidéo ou depuis une webcam, avec identifiants et trajectoires dessinés, un script de fine-tuning sur MOT20 et des tests. Module RCP217 validé."
 faq:
   - q: "Peut-on faire du suivi de personnes en temps réel sans GPU ?"
     a: "Oui, à condition de choisir un détecteur léger comme YOLO11 Nano et de régler le tracker en conséquence. La documentation du projet donne comme ordre de grandeur attendu 8 à 12 images par seconde sur un processeur de type Intel i7 ou Apple M1 ; le chiffre réel dépend de la résolution de la vidéo."
@@ -103,4 +103,4 @@ Un outil en ligne de commande qui suit les personnes dans une vidéo ou depuis u
 identifiants et trajectoires, et peut être affiné sur MOT20. La documentation donne comme ordre de grandeur attendu
 8 à 12 images par seconde avec YOLO11 Nano sur un processeur de type Intel i7 ou Apple M1.
 
-[À CONFIRMER : images par seconde mesurées sur la machine utilisée, résultat obtenu au module.]
+Le module RCP217 est validé.

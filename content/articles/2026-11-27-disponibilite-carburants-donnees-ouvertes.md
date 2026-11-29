@@ -15,7 +15,7 @@ constraints:
   - "Logique testable sans l'environnement d'affichage"
   - "Ne jamais publier la position du domicile dans un dépôt public"
 stack: [Node.js, React (JSX), Übersicht, API prix-carburants, Géoplateforme IGN, geo.api.gouv.fr, Claude Code]
-outcome: "Un widget de bureau qui affiche les stations proches ou une liste choisie, avec pastilles de disponibilité, prix, carte interactive, recherche par ville, code postal ou station, et un lanceur Finder. [À CONFIRMER : usage réel, nombre d'utilisateurs]"
+outcome: "Un widget de bureau qui affiche les stations proches ou une liste choisie, avec pastilles de disponibilité, prix, carte interactive, recherche par ville, code postal ou station, et un lanceur Finder. Un utilisateur pour l'instant : moi."
 faq:
   - q: "Où trouver la disponibilité des carburants en temps réel en France ?"
     a: "Dans le jeu de données « Prix des carburants en France – flux instantané v2 » publié sur data.economie.gouv.fr sous Licence Ouverte. Il indique, station par station, les prix et les ruptures, et il est mis à jour toutes les dix minutes. Aucune clé n'est nécessaire pour l'interroger."
@@ -100,4 +100,4 @@ chaque lancement dans un journal.
 Un widget publié en open source sur GitHub, avec une documentation d'installation, un document de conception détaillé
 et une suite de tests sans dépendance.
 
-[À CONFIRMER : usage réel, retours d'utilisateurs.]
+Pour l'instant, j'en suis le seul utilisateur, et je m'en sers au gré des besoins.

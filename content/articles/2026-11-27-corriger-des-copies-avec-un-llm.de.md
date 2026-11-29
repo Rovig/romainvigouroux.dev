@@ -15,7 +15,7 @@ constraints:
   - "Texte auf Französisch, mit „vous“, für 14- bis 15-Jährige"
   - "Daten Minderjähriger: nichts darf versioniert oder offengelegt werden"
 stack: [Python, Jinja2, WeasyPrint, python-docx, Ollama, YAML, Claude Code]
-outcome: "Alle 72 Aufsätze der ersten Arbeit korrigiert: eine PDF- und Word-Korrektur pro Schüler, ein anonymes Blatt „Rückmeldung an die Klasse“, eine Auswertung pro Klasse und eine Notendatei. Ein Einspruch ist in etwa einer Minute erledigt. [ZU BESTÄTIGEN: Zeitaufwand vorher / nachher, Rückmeldung der Lehrerin]"
+outcome: "Alle 72 Aufsätze der ersten Arbeit korrigiert: eine PDF- und Word-Korrektur pro Schüler, ein anonymes Blatt „Rückmeldung an die Klasse“, eine Auswertung pro Klasse und eine Notendatei. Ein Einspruch ist in etwa einer Minute erledigt. Eine Woche Korrektur auf 15 Minuten verkürzt, und eine Lehrerin, die das Werkzeug sofort übernommen hat."
 faq:
   - q: "Kann man ein LLM Aufsätze benoten lassen?"
     a: "Nicht allein. In diesem Projekt vergibt das Modell Punkte Kriterium für Kriterium und erklärt die Fehler, aber die Summe berechnet das Programm, das Längenkriterium wird mechanisch gezählt und jeder zitierte Fehler im Schülertext geprüft. Die Lehrerin liest gegen und kann eine Note mit einer Zeile in einer Datei ändern."
@@ -107,4 +107,5 @@ Alle 72 Aufsätze der ersten Arbeit wurden korrigiert: eine PDF- und Word-Korrek
 einer Klasse druckfertig, ein anonymes Rückmeldeblatt, eine Auswertung pro Klasse und eine Notendatei Kriterium für
 Kriterium. Das Gateway zu lokalen Modellen und der Benchmark stehen.
 
-[ZU BESTÄTIGEN: Korrekturzeit vorher / nachher, Benchmark-Ergebnisse der lokalen Modelle, Rückmeldung der Lehrerin.]
+Die Korrektur einer Arbeit dauerte eine Woche; jetzt dauert sie 15 Minuten. Die Lehrerin hat das Werkzeug sofort
+übernommen. Der Benchmark mit lokalen Modellen ist noch nicht gelaufen.

@@ -15,7 +15,7 @@ constraints:
   - "Feedback in French, using the formal « vous », for 14-15-year-olds"
   - "Minors' data: nothing may be versioned or exposed"
 stack: [Python, Jinja2, WeasyPrint, python-docx, Ollama, YAML, Claude Code]
-outcome: "All 72 essays of the first assignment graded: a PDF and Word correction per student, an anonymous \"class feedback\" sheet, a per-class report and a grades file. A grade dispute takes about a minute. [TO CONFIRM: time spent before / after, teacher's feedback]"
+outcome: "All 72 essays of the first assignment graded: a PDF and Word correction per student, an anonymous \"class feedback\" sheet, a per-class report and a grades file. A grade dispute takes about a minute. A week of grading cut to 15 minutes, and a teacher who adopted the tool straight away."
 faq:
   - q: "Can you let an LLM grade essays?"
     a: "Not on its own. In this project the model scores criterion by criterion and explains mistakes, but the program computes the total, counts the length criterion mechanically and checks every quoted mistake against the student's text. The teacher reviews and can change a grade with one line in a file."
@@ -102,4 +102,5 @@ All 72 essays of the first assignment were graded: a PDF and Word correction per
 class ready to print, an anonymous feedback sheet, a per-class report and a grades file criterion by criterion. The
 gateway to local models and the benchmark are in place.
 
-[TO CONFIRM: grading time before / after, benchmark results on local models, teacher's feedback.]
+Grading an assignment used to take a week; it now takes 15 minutes. The teacher adopted the tool straight away. The
+benchmark on local models hasn't been run yet.

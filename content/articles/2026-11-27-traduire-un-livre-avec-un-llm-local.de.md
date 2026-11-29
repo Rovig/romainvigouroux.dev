@@ -15,7 +15,7 @@ constraints:
   - "Eine unterbrochene Übersetzung fortsetzen, ohne Übersetztes erneut zu bezahlen"
   - "Namen und Ton von Kapitel zu Kapitel konsistent halten"
 stack: [Python, Ollama, Claude, OpenAI, PyMuPDF, BeautifulSoup, Docker, Claude Code]
-outcome: "Ein Werkzeug, veröffentlicht in Version 1.0 auf GitHub, mit Dokumentation auf Französisch, Englisch und Chinesisch, automatisierten Tests und Docker-Image. [ZU BESTÄTIGEN: übersetztes Volumen, bevorzugtes lokales Modell, Zeit für ein Buch]"
+outcome: "Ein Werkzeug, veröffentlicht in Version 1.0 auf GitHub, mit Dokumentation auf Französisch, Englisch und Chinesisch, automatisierten Tests und Docker-Image. Mit Aya als lokalem Modell ist ein Buch in einer Nacht übersetzt."
 faq:
   - q: "Kann man ein Buch mit einem kostenlosen lokalen LLM übersetzen?"
     a: "Ja. Stridon nutzt standardmäßig Ollama auf dem Rechner des Nutzers, ohne Schlüssel und ohne Kosten. Derselbe Befehl funktioniert mit Claude, GPT, Gemini, Mistral, DeepL oder Google Übersetzer, wenn man eine Option ändert – so lässt sich die Qualität am selben Text vergleichen."
@@ -95,4 +95,4 @@ Stridon ist in Version 1.0 auf GitHub veröffentlicht, mit Dokumentation auf Fra
 Architekturleitfaden, der erklärt, wie man einen Dienst oder ein Format ergänzt, automatisierten Tests und einem
 Docker-Image. Ich habe es per Agentic Coding entwickelt.
 
-[ZU BESTÄTIGEN: bereits übersetztes Volumen, bevorzugtes lokales Modell, typische Zeit für ein Buch.]
+Mein bevorzugtes lokales Modell: Aya, mit 8 oder 32 Milliarden Parametern. Für ein Buch rechnet man mit einer Nacht.

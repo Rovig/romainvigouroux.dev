@@ -2,7 +2,7 @@
 title: "Générer une image satellite à partir d'un plan de bâtiments avec Pix2Pix"
 description: "Un GAN conditionnel (U-Net + PatchGAN) entraîné sur le jeu Inria Aerial Image Labeling transforme un masque de bâtiments en image satellite, avec quatre styles d'environnement."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: generer-des-images-satellites-pix2pix
 tags: [Vision par ordinateur, Architecture IA]
 keywords: [Pix2Pix, GAN conditionnel, U-Net, PatchGAN, image satellite, Inria Aerial Image Labeling, PSNR]
@@ -15,7 +15,7 @@ constraints:
   - "Fonctionner sur GPU NVIDIA, sur Mac Apple Silicon ou sur CPU"
   - "Générer depuis un plan dessiné à la main, pas seulement depuis le jeu de données"
 stack: [Python, PyTorch, Pix2Pix, U-Net, PatchGAN, Weights & Biases]
-outcome: "Un pipeline complet d'entraînement et de génération, avec quatre styles d'environnement (urbain, maritime, nature, par défaut), agrandissement optionnel et tests unitaires. [À CONFIRMER : PSNR obtenu, nombre d'époques, exemples d'images]"
+outcome: "Un pipeline complet d'entraînement et de génération, avec quatre styles d'environnement (urbain, maritime, nature, par défaut), agrandissement optionnel et tests unitaires. Modèle entraîné sur 15 époques."
 faq:
   - q: "Qu'est-ce que Pix2Pix ?"
     a: "Pix2Pix est un réseau antagoniste génératif conditionnel : un générateur apprend à transformer une image d'entrée en image de sortie, pendant qu'un discriminateur apprend à distinguer les vraies paires des paires générées. Il sert à la traduction d'image à image, par exemple d'un plan vers une photo."
@@ -103,4 +103,4 @@ conséquence et propose quatre ambiances : urbain, maritime, nature et par défa
 Un pipeline complet : entraînement reprenable, échantillons générés à chaque étape, graphiques des pertes, suivi
 optionnel dans Weights & Biases, génération depuis un plan quelconque et tests unitaires.
 
-[À CONFIRMER : PSNR de validation obtenu, nombre d'époques réellement entraînées, exemples d'images à publier.]
+Le modèle a été entraîné sur 15 époques.

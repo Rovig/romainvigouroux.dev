@@ -2,7 +2,7 @@
 title: "Generating a satellite image from a building map with Pix2Pix"
 description: "A conditional GAN (U-Net + PatchGAN) trained on the Inria Aerial Image Labeling dataset turns a building mask into a satellite image, with four environment styles."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: generating-satellite-images-pix2pix
 tags: [Computer vision, AI architecture]
 keywords: [Pix2Pix, conditional GAN, U-Net, PatchGAN, satellite image, Inria Aerial Image Labeling, PSNR]
@@ -15,7 +15,7 @@ constraints:
   - "Run on an NVIDIA GPU, an Apple Silicon Mac or a CPU"
   - "Generate from a hand-drawn map, not only from the dataset"
 stack: [Python, PyTorch, Pix2Pix, U-Net, PatchGAN, Weights & Biases]
-outcome: "A complete training and generation pipeline, with four environment styles (urban, maritime, nature, default), optional upscaling and unit tests. [TO CONFIRM: PSNR achieved, number of epochs, sample images]"
+outcome: "A complete training and generation pipeline, with four environment styles (urban, maritime, nature, default), optional upscaling and unit tests. Model trained for 15 epochs."
 faq:
   - q: "What is Pix2Pix?"
     a: "Pix2Pix is a conditional generative adversarial network: a generator learns to turn an input image into an output image, while a discriminator learns to tell real pairs from generated ones. It is used for image-to-image translation, for example from a map to a photo."
@@ -86,4 +86,4 @@ four moods: urban, maritime, nature and default, with optional upscaling.
 A complete pipeline: resumable training, samples generated at every step, loss charts, optional Weights & Biases
 tracking, generation from any map, and unit tests.
 
-[TO CONFIRM: validation PSNR achieved, number of epochs actually trained, sample images to publish.]
+The model was trained for 15 epochs.
