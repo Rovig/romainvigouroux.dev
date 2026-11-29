@@ -2,7 +2,7 @@
 title: "Specify before you code: tracking people on CPU with YOLO11 and DeepSORT"
 description: "A people detection and tracking system with no GPU, designed from a precise technical specification (modules, configuration, constraints) and then implemented with agentic coding."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: people-tracking-yolo-deepsort-cpu
 tags: [Computer vision, Agentic coding]
 keywords: [YOLO11, DeepSORT, multi-object tracking, MOT20, CPU, specification, agentic coding]
@@ -15,7 +15,7 @@ constraints:
   - "Imposed architecture, one module per responsibility"
   - "Optional fine-tuning on the MOT20 dataset"
 stack: [Python, YOLO11, DeepSORT, OpenCV, PyYAML, pytest, Claude Code]
-outcome: "A command-line tool that tracks people in a video or from a webcam, drawing IDs and trajectories, with a fine-tuning script for MOT20 and tests. [TO CONFIRM: measured FPS on the machine used, module result]"
+outcome: "A command-line tool that tracks people in a video or from a webcam, drawing IDs and trajectories, with a fine-tuning script for MOT20 and tests. RCP217 module passed."
 faq:
   - q: "Can you track people in real time without a GPU?"
     a: "Yes, if you choose a lightweight detector such as YOLO11 Nano and tune the tracker accordingly. The project documentation gives an expected order of magnitude of 8 to 12 frames per second on an Intel i7 or Apple M1 class processor; the real figure depends on the video resolution."
@@ -89,4 +89,4 @@ A command-line tool that tracks people in a video or from a webcam, draws their 
 be fine-tuned on MOT20. The documentation gives an expected order of magnitude of 8 to 12 frames per second with YOLO11
 Nano on an Intel i7 or Apple M1 class processor.
 
-[TO CONFIRM: frames per second measured on the machine used, module result.]
+I passed the RCP217 module.

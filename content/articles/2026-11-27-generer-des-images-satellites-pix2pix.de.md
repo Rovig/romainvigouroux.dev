@@ -2,7 +2,7 @@
 title: "Aus einem Gebäudeplan ein Satellitenbild erzeugen – mit Pix2Pix"
 description: "Ein bedingtes GAN (U-Net + PatchGAN), trainiert auf dem Datensatz Inria Aerial Image Labeling, verwandelt eine Gebäudemaske in ein Satellitenbild – mit vier Umgebungsstilen."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: satellitenbilder-erzeugen-pix2pix
 tags: [Computer Vision, KI-Architektur]
 keywords: [Pix2Pix, bedingtes GAN, U-Net, PatchGAN, Satellitenbild, Inria Aerial Image Labeling, PSNR]
@@ -15,7 +15,7 @@ constraints:
   - "Lauffähig auf NVIDIA-GPU, Apple-Silicon-Mac oder CPU"
   - "Erzeugung aus einem handgezeichneten Plan, nicht nur aus dem Datensatz"
 stack: [Python, PyTorch, Pix2Pix, U-Net, PatchGAN, Weights & Biases]
-outcome: "Eine vollständige Trainings- und Erzeugungspipeline mit vier Umgebungsstilen (urban, maritim, Natur, Standard), optionaler Vergrößerung und Unit-Tests. [ZU BESTÄTIGEN: erreichter PSNR, Anzahl der Epochen, Beispielbilder]"
+outcome: "Eine vollständige Trainings- und Erzeugungspipeline mit vier Umgebungsstilen (urban, maritim, Natur, Standard), optionaler Vergrößerung und Unit-Tests. Modell über 15 Epochen trainiert."
 faq:
   - q: "Was ist Pix2Pix?"
     a: "Pix2Pix ist ein bedingtes generatives gegnerisches Netzwerk: Ein Generator lernt, ein Eingabebild in ein Ausgabebild zu verwandeln, während ein Diskriminator lernt, echte Paare von erzeugten zu unterscheiden. Es dient der Bild-zu-Bild-Übersetzung, etwa von einem Plan zu einem Foto."
@@ -89,4 +89,4 @@ bietet vier Stimmungen an: urban, maritim, Natur und Standard, mit optionaler Ve
 Eine vollständige Pipeline: fortsetzbares Training, bei jedem Schritt erzeugte Beispielbilder, Verlustdiagramme,
 optionales Tracking in Weights & Biases, Erzeugung aus beliebigen Plänen und Unit-Tests.
 
-[ZU BESTÄTIGEN: erreichter Validierungs-PSNR, tatsächlich trainierte Epochen, zu veröffentlichende Beispielbilder.]
+Das Modell wurde über 15 Epochen trainiert.

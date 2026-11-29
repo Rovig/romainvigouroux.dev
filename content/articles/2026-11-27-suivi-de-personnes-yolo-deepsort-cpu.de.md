@@ -2,7 +2,7 @@
 title: "Erst spezifizieren, dann coden: Personen-Tracking auf der CPU mit YOLO11 und DeepSORT"
 description: "Ein System zur Erkennung und Verfolgung von Personen ohne GPU, entworfen anhand einer präzisen technischen Spezifikation (Module, Konfiguration, Rahmenbedingungen) und anschließend per Agentic Coding umgesetzt."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: personen-tracking-yolo-deepsort-cpu
 tags: [Computer Vision, Agentic Coding]
 keywords: [YOLO11, DeepSORT, Multi-Object-Tracking, MOT20, CPU, Spezifikation, Agentic Coding]
@@ -15,7 +15,7 @@ constraints:
   - "Vorgegebene Architektur, ein Modul pro Verantwortlichkeit"
   - "Feinabstimmung auf dem Datensatz MOT20 möglich"
 stack: [Python, YOLO11, DeepSORT, OpenCV, PyYAML, pytest, Claude Code]
-outcome: "Ein Kommandozeilenwerkzeug, das Personen in einem Video oder per Webcam verfolgt, mit eingezeichneten Kennungen und Bewegungsbahnen, einem Skript zur Feinabstimmung auf MOT20 und Tests. [ZU BESTÄTIGEN: gemessene FPS auf dem verwendeten Rechner, Ergebnis im Modul]"
+outcome: "Ein Kommandozeilenwerkzeug, das Personen in einem Video oder per Webcam verfolgt, mit eingezeichneten Kennungen und Bewegungsbahnen, einem Skript zur Feinabstimmung auf MOT20 und Tests. Modul RCP217 bestanden."
 faq:
   - q: "Kann man Personen ohne GPU in Echtzeit verfolgen?"
     a: "Ja, wenn man einen leichten Detektor wie YOLO11 Nano wählt und den Tracker entsprechend einstellt. Die Projektdokumentation nennt als erwartete Größenordnung 8 bis 12 Bilder pro Sekunde auf einem Prozessor der Klasse Intel i7 oder Apple M1; der tatsächliche Wert hängt von der Videoauflösung ab."
@@ -91,4 +91,4 @@ Ein Kommandozeilenwerkzeug, das Personen in einem Video oder per Webcam verfolgt
 Bewegungsbahnen einzeichnet und sich auf MOT20 abstimmen lässt. Die Dokumentation nennt als erwartete Größenordnung
 8 bis 12 Bilder pro Sekunde mit YOLO11 Nano auf einem Prozessor der Klasse Intel i7 oder Apple M1.
 
-[ZU BESTÄTIGEN: gemessene Bilder pro Sekunde auf dem verwendeten Rechner, Ergebnis im Modul.]
+Ich habe das Modul RCP217 bestanden.
