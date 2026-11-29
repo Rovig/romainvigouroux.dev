@@ -15,7 +15,7 @@ constraints:
   - "Logic testable without the display environment"
   - "Never publish the home location in a public repository"
 stack: [Node.js, React (JSX), Übersicht, prix-carburants API, IGN Géoplateforme, geo.api.gouv.fr, Claude Code]
-outcome: "A desktop widget showing nearby stations or a chosen list, with availability dots, prices, an interactive map, search by town, postcode or station, and a Finder launcher. [TO CONFIRM: real-world use, number of users]"
+outcome: "A desktop widget showing nearby stations or a chosen list, with availability dots, prices, an interactive map, search by town, postcode or station, and a Finder launcher. One user so far: me."
 faq:
   - q: "Where can you find real-time fuel availability in France?"
     a: "In the dataset « Prix des carburants en France – flux instantané v2 » published on data.economie.gouv.fr under the Licence Ouverte. It gives prices and shortages station by station and is updated every ten minutes. No key is needed to query it."
@@ -86,4 +86,4 @@ each launch.
 A widget published as open source on GitHub, with installation docs, a detailed design document and a
 dependency-free test suite.
 
-[TO CONFIRM: real-world use, user feedback.]
+For now I'm its only user, and I reach for it whenever I need it.

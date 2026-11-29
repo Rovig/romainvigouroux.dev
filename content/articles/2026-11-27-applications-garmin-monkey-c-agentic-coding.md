@@ -2,7 +2,7 @@
 title: "Agentic coding en Monkey C : un cadran Hokusai et un émetteur Morse pour montre Garmin"
 description: "Deux applications Connect IQ conçues en agentic coding dans un langage de niche, sous de fortes contraintes d'énergie, d'écran et d'API matérielle."
 date: 2026-11-27
-lastmod: 2026-11-28
+lastmod: 2026-11-29
 slug: applications-garmin-monkey-c-agentic-coding
 tags: [Agentic coding, Objets connectés]
 keywords: [Garmin, Connect IQ, Monkey C, cadran de montre, Morse, CRR, agentic coding, budget énergétique]
@@ -15,7 +15,7 @@ constraints:
   - "API de la lampe absente sur certains modèles qui en ont pourtant une"
   - "Aucune donnée ni clé sensible dans le dépôt"
 stack: [Monkey C, Connect IQ SDK, Python, Open-Meteo Marine, SwiftUI, Claude Code]
-outcome: "Un cadran à trois styles qui tient environ 7,7 ms par seconde de calcul en mode économie, pour une limite de l'ordre de 30 ms, avec 10 tests automatiques ; et un émetteur Morse avec catalogue de 75 messages du CRR, éditeur sur la montre et application compagnon iPhone. [À CONFIRMER : publication sur le Connect IQ Store, essais réels de la LED]"
+outcome: "Un cadran à trois styles qui tient environ 7,7 ms par seconde de calcul en mode économie, pour une limite de l'ordre de 30 ms, avec 10 tests automatiques ; et un émetteur Morse avec catalogue de 75 messages du CRR, éditeur sur la montre et application compagnon iPhone. LED testée sur la montre ; compagnon iPhone à compiler, publication sur le Connect IQ Store à venir."
 faq:
   - q: "Peut-on utiliser un agent de code pour programmer une montre Garmin ?"
     a: "Oui, à condition de l'encadrer. Pour ces deux applications en Monkey C, le langage de Connect IQ, l'agent travaillait avec de quoi vérifier chaque étape : compilation pour plusieurs modèles de montre, tests unitaires, mesures dans le simulateur et documents de conception rédigés avant le code."
@@ -119,6 +119,7 @@ et des feux réglementaires, jamais à leur place.
 ## Ce que ça donne au poignet
 
 Un cadran à trois styles qui tourne sur fēnix 7, 7S et 7X avec une marge d'énergie mesurée, et un émetteur Morse
-complet côté montre, avec son compagnon iPhone. Les deux dépôts documentent leur conception et leur maintenance.
+complet côté montre. Les deux dépôts documentent leur conception et leur maintenance.
 
-[À CONFIRMER : publication sur le Connect IQ Store, essais de la LED sur la montre, compilation du compagnon iPhone.]
+La LED a été essayée sur la vraie montre : elle fonctionne très bien. Prochaine étape, compiler le compagnon iPhone ;
+la publication sur le Connect IQ Store n'est pas encore faite.
