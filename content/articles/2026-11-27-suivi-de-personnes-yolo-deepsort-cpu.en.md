@@ -8,14 +8,14 @@ tags: [Computer vision, Agentic coding]
 keywords: [YOLO11, DeepSORT, multi-object tracking, MOT20, CPU, specification, agentic coding]
 tldr: "With a coding agent, the quality of the result depends mostly on the specification. One page setting the file structure, each module's responsibilities, the configuration and the constraints (CPU only, typing, error handling) was enough to get a modular, testable YOLO11 + DeepSORT tracker."
 problem: "Detecting and tracking people in a video, keeping a stable ID for each, on a machine with no GPU."
-context: "Project for the RCP217 module (object detection and tracking), built in 2026 in Python 3.13 with agentic coding."
+context: "Training project in object detection and tracking, built in 2026 in Python 3.13 with agentic coding."
 constraints:
   - "CPU-only execution, explicitly enforced"
   - "No hard-coded values: all configuration in a YAML file"
   - "Imposed architecture, one module per responsibility"
   - "Optional fine-tuning on the MOT20 dataset"
 stack: [Python, YOLO11, DeepSORT, OpenCV, PyYAML, pytest, Claude Code]
-outcome: "A command-line tool that tracks people in a video or from a webcam, drawing IDs and trajectories, with a fine-tuning script for MOT20 and tests. RCP217 module passed."
+outcome: "A command-line tool that tracks people in a video or from a webcam, drawing IDs and trajectories, with a fine-tuning script for MOT20 and tests. Project validated."
 faq:
   - q: "Can you track people in real time without a GPU?"
     a: "Yes, if you choose a lightweight detector such as YOLO11 Nano and tune the tracker accordingly. The project documentation gives an expected order of magnitude of 8 to 12 frames per second on an Intel i7 or Apple M1 class processor; the real figure depends on the video resolution."
@@ -30,7 +30,7 @@ agentic coding. The result: a modular, configurable and testable YOLO11 + DeepSO
 
 ## Following every person, without a GPU
 
-The RCP217 module project was about a detection and tracking system: spot each person in a video and keep the same ID
+The project was about a detection and tracking system: spot each person in a video and keep the same ID
 for them from the start to the end of the sequence. Constraint set from day one: everything must run on CPU, with no
 GPU dependency whatsoever.
 
@@ -89,4 +89,4 @@ A command-line tool that tracks people in a video or from a webcam, draws their 
 be fine-tuned on MOT20. The documentation gives an expected order of magnitude of 8 to 12 frames per second with YOLO11
 Nano on an Intel i7 or Apple M1 class processor.
 
-I passed the RCP217 module.
+The project was validated.

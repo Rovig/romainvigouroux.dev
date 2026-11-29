@@ -8,14 +8,14 @@ tags: [Vision par ordinateur, Agentic coding]
 keywords: [YOLO11, DeepSORT, suivi multi-objets, MOT20, CPU, spécification, agentic coding]
 tldr: "Avec un agent de code, la qualité du résultat dépend surtout de la spécification. Une page qui fixe l'arborescence, les responsabilités de chaque module, la configuration et les contraintes (CPU seul, typage, gestion d'erreurs) a suffi à obtenir un tracker YOLO11 + DeepSORT modulaire et testable."
 problem: "Détecter et suivre des personnes dans une vidéo, en leur gardant un identifiant stable, sur une machine sans GPU."
-context: "Projet du module RCP217 (détection et suivi d'objets), réalisé en 2026 en Python 3.13, en agentic coding."
+context: "Projet de formation en détection et suivi d'objets, réalisé en 2026 en Python 3.13, en agentic coding."
 constraints:
   - "Exécution sur CPU uniquement, forcée explicitement"
   - "Aucune valeur en dur : toute la configuration dans un fichier YAML"
   - "Architecture imposée, un module par responsabilité"
   - "Fine-tuning possible sur le jeu de données MOT20"
 stack: [Python, YOLO11, DeepSORT, OpenCV, PyYAML, pytest, Claude Code]
-outcome: "Un outil en ligne de commande qui suit les personnes dans une vidéo ou depuis une webcam, avec identifiants et trajectoires dessinés, un script de fine-tuning sur MOT20 et des tests. Module RCP217 validé."
+outcome: "Un outil en ligne de commande qui suit les personnes dans une vidéo ou depuis une webcam, avec identifiants et trajectoires dessinés, un script de fine-tuning sur MOT20 et des tests. Projet validé."
 faq:
   - q: "Peut-on faire du suivi de personnes en temps réel sans GPU ?"
     a: "Oui, à condition de choisir un détecteur léger comme YOLO11 Nano et de régler le tracker en conséquence. La documentation du projet donne comme ordre de grandeur attendu 8 à 12 images par seconde sur un processeur de type Intel i7 ou Apple M1 ; le chiffre réel dépend de la résolution de la vidéo."
@@ -27,7 +27,7 @@ linkedin: false
 linkedin_post: |
   « Fais-moi un tracker de personnes » : c'est la pire demande qu'on puisse faire à un agent de code.
 
-  Pour un module de vision par ordinateur, j'ai écrit une page de spécification avant la première ligne de code : arborescence imposée, une responsabilité par module, configuration YAML sans aucune valeur en dur, CPU uniquement, typage obligatoire.
+  Pour un projet de vision par ordinateur, j'ai écrit une page de spécification avant la première ligne de code : arborescence imposée, une responsabilité par module, configuration YAML sans aucune valeur en dur, CPU uniquement, typage obligatoire.
 
   L'implémentation, menée en agentic coding sur cette base, a donné un système YOLO11 + DeepSORT qui suit les personnes dans une vidéo ou depuis une webcam, avec fine-tuning sur MOT20.
 
@@ -43,7 +43,7 @@ en agentic coding. Le résultat : un système YOLO11 + DeepSORT modulaire, confi
 
 ## Suivre chaque personne, sans GPU
 
-Le projet du module RCP217 portait sur un système de détection et de suivi : repérer chaque personne dans une vidéo et
+Le projet portait sur un système de détection et de suivi : repérer chaque personne dans une vidéo et
 lui garder le même identifiant du début à la fin de la séquence. Contrainte posée d'entrée : tout doit tourner sur
 CPU, sans la moindre dépendance à un GPU.
 
@@ -103,4 +103,4 @@ Un outil en ligne de commande qui suit les personnes dans une vidéo ou depuis u
 identifiants et trajectoires, et peut être affiné sur MOT20. La documentation donne comme ordre de grandeur attendu
 8 à 12 images par seconde avec YOLO11 Nano sur un processeur de type Intel i7 ou Apple M1.
 
-Le module RCP217 est validé.
+Le projet est validé.

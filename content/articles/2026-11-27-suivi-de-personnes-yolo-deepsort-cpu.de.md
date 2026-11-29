@@ -8,14 +8,14 @@ tags: [Computer Vision, Agentic Coding]
 keywords: [YOLO11, DeepSORT, Multi-Object-Tracking, MOT20, CPU, Spezifikation, Agentic Coding]
 tldr: "Mit einem Coding-Agenten hängt die Qualität des Ergebnisses vor allem von der Spezifikation ab. Eine Seite, die Verzeichnisstruktur, Verantwortlichkeiten jedes Moduls, Konfiguration und Rahmenbedingungen (nur CPU, Typisierung, Fehlerbehandlung) festlegt, genügte für einen modularen, testbaren Tracker mit YOLO11 + DeepSORT."
 problem: "Personen in einem Video erkennen und verfolgen und dabei jeder eine stabile Kennung geben – auf einem Rechner ohne GPU."
-context: "Projekt des Moduls RCP217 (Objekterkennung und -verfolgung), 2026 in Python 3.13 per Agentic Coding umgesetzt."
+context: "Ausbildungsprojekt zur Objekterkennung und -verfolgung, 2026 in Python 3.13 per Agentic Coding umgesetzt."
 constraints:
   - "Ausführung nur auf der CPU, ausdrücklich erzwungen"
   - "Keine fest codierten Werte: die gesamte Konfiguration in einer YAML-Datei"
   - "Vorgegebene Architektur, ein Modul pro Verantwortlichkeit"
   - "Feinabstimmung auf dem Datensatz MOT20 möglich"
 stack: [Python, YOLO11, DeepSORT, OpenCV, PyYAML, pytest, Claude Code]
-outcome: "Ein Kommandozeilenwerkzeug, das Personen in einem Video oder per Webcam verfolgt, mit eingezeichneten Kennungen und Bewegungsbahnen, einem Skript zur Feinabstimmung auf MOT20 und Tests. Modul RCP217 bestanden."
+outcome: "Ein Kommandozeilenwerkzeug, das Personen in einem Video oder per Webcam verfolgt, mit eingezeichneten Kennungen und Bewegungsbahnen, einem Skript zur Feinabstimmung auf MOT20 und Tests. Projekt bestanden."
 faq:
   - q: "Kann man Personen ohne GPU in Echtzeit verfolgen?"
     a: "Ja, wenn man einen leichten Detektor wie YOLO11 Nano wählt und den Tracker entsprechend einstellt. Die Projektdokumentation nennt als erwartete Größenordnung 8 bis 12 Bilder pro Sekunde auf einem Prozessor der Klasse Intel i7 oder Apple M1; der tatsächliche Wert hängt von der Videoauflösung ab."
@@ -31,7 +31,7 @@ YOLO11 + DeepSORT, das ohne GPU läuft.
 
 ## Jede Person verfolgen, ohne GPU
 
-Das Projekt des Moduls RCP217 drehte sich um ein Erkennungs- und Tracking-System: jede Person in einem Video erkennen
+Das Projekt drehte sich um ein Erkennungs- und Tracking-System: jede Person in einem Video erkennen
 und ihr vom Anfang bis zum Ende der Sequenz dieselbe Kennung lassen. Von Anfang an gesetzte Bedingung: Alles muss auf
 der CPU laufen, ohne jede Abhängigkeit von einer GPU.
 
@@ -91,4 +91,4 @@ Ein Kommandozeilenwerkzeug, das Personen in einem Video oder per Webcam verfolgt
 Bewegungsbahnen einzeichnet und sich auf MOT20 abstimmen lässt. Die Dokumentation nennt als erwartete Größenordnung
 8 bis 12 Bilder pro Sekunde mit YOLO11 Nano auf einem Prozessor der Klasse Intel i7 oder Apple M1.
 
-Ich habe das Modul RCP217 bestanden.
+Ich habe das Projekt bestanden.
