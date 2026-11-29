@@ -1,13 +1,14 @@
 ---
 title: "Spécifier avant de coder : suivre des personnes sur CPU avec YOLO11 et DeepSORT"
-description: "Un système de détection et de suivi de personnes sans GPU, écrit par Claude Code à partir d'une spécification technique précise : modules, configuration, contraintes."
+description: "Un système de détection et de suivi de personnes sans GPU, conçu à partir d'une spécification technique précise (modules, configuration, contraintes) puis implémenté en agentic coding."
 date: 2026-11-27
+lastmod: 2026-11-28
 slug: suivi-de-personnes-yolo-deepsort-cpu
-tags: [Vision par ordinateur, Agentic coding, Claude Code]
+tags: [Vision par ordinateur, Agentic coding]
 keywords: [YOLO11, DeepSORT, suivi multi-objets, MOT20, CPU, spécification, agentic coding]
 tldr: "Avec un agent de code, la qualité du résultat dépend surtout de la spécification. Une page qui fixe l'arborescence, les responsabilités de chaque module, la configuration et les contraintes (CPU seul, typage, gestion d'erreurs) a suffi à obtenir un tracker YOLO11 + DeepSORT modulaire et testable."
 problem: "Détecter et suivre des personnes dans une vidéo, en leur gardant un identifiant stable, sur une machine sans GPU."
-context: "Projet du module RCP217 (détection et suivi d'objets), réalisé en 2026 en Python 3.13 avec Claude Code."
+context: "Projet du module RCP217 (détection et suivi d'objets), réalisé en 2026 en Python 3.13, en agentic coding."
 constraints:
   - "Exécution sur CPU uniquement, forcée explicitement"
   - "Aucune valeur en dur : toute la configuration dans un fichier YAML"
@@ -20,7 +21,7 @@ faq:
     a: "Oui, à condition de choisir un détecteur léger comme YOLO11 Nano et de régler le tracker en conséquence. La documentation du projet donne comme ordre de grandeur attendu 8 à 12 images par seconde sur un processeur de type Intel i7 ou Apple M1 ; le chiffre réel dépend de la résolution de la vidéo."
   - q: "Quelle est la différence entre YOLO et DeepSORT ?"
     a: "YOLO détecte les objets image par image, sans mémoire. DeepSORT relie ces détections dans le temps : il attribue à chaque personne un identifiant et le conserve d'une image à l'autre grâce à un modèle de mouvement et à des caractéristiques visuelles de ré-identification."
-  - q: "Comment bien utiliser un agent de code comme Claude Code ?"
+  - q: "Comment bien utiliser un agent de code ?"
     a: "En lui donnant une spécification plutôt qu'une idée : arborescence attendue, responsabilité de chaque module, format de configuration, contraintes non négociables et règles de code. L'agent n'a plus à deviner l'architecture, et le résultat se vérifie point par point contre le document."
 linkedin: false
 linkedin_post: |
@@ -28,26 +29,25 @@ linkedin_post: |
 
   Pour un module de vision par ordinateur, j'ai écrit une page de spécification avant la première ligne de code : arborescence imposée, une responsabilité par module, configuration YAML sans aucune valeur en dur, CPU uniquement, typage obligatoire.
 
-  Claude Code a ensuite produit un système YOLO11 + DeepSORT qui suit les personnes dans une vidéo ou depuis une webcam, avec fine-tuning sur MOT20.
+  L'implémentation, menée en agentic coding sur cette base, a donné un système YOLO11 + DeepSORT qui suit les personnes dans une vidéo ou depuis une webcam, avec fine-tuning sur MOT20.
 
-  Le plus intéressant n'est pas le code généré. C'est que le résultat se relit contre le document, point par point.
+  Le plus intéressant n'est pas le code produit. C'est que le résultat se relit contre le document, point par point.
 
   Vous écrivez une spécification avant de lancer un agent ?
 
-  #AgenticCoding #ComputerVision #ClaudeCode
+  #AgenticCoding #ComputerVision #IA
 ---
-Avec un agent de code, la qualité du résultat dépend d'abord de la qualité de la demande. Pour un projet de
-détection et de suivi de personnes sur CPU, j'ai écrit une spécification technique d'une page avant de confier
-l'implémentation à Claude Code. Le résultat est un système YOLO11 + DeepSORT modulaire, configurable et testable,
-qui tourne sans GPU.
+Avec un agent de code, la qualité du résultat dépend d'abord de la qualité de la demande. Pour un projet de détection
+et de suivi de personnes sur CPU, j'ai écrit une spécification technique d'une page avant de lancer l'implémentation
+en agentic coding. Le résultat : un système YOLO11 + DeepSORT modulaire, configurable et testable, qui tourne sans GPU.
 
-## La situation
+## Suivre chaque personne, sans GPU
 
-Le projet du module RCP217 portait sur un système de détection et de suivi : repérer chaque personne dans une vidéo
-et lui garder le même identifiant tout au long de la séquence. Contrainte posée dès le départ : tout devait tourner
-sur CPU, sans dépendance à un GPU.
+Le projet du module RCP217 portait sur un système de détection et de suivi : repérer chaque personne dans une vidéo et
+lui garder le même identifiant du début à la fin de la séquence. Contrainte posée d'entrée : tout doit tourner sur
+CPU, sans la moindre dépendance à un GPU.
 
-## Pourquoi c'est plus difficile qu'il n'y paraît
+## Trois pièges dans un seul sujet
 
 **Détecter ne suffit pas.** Un détecteur comme YOLO travaille image par image, sans mémoire. Suivre une personne
 suppose de relier les détections dans le temps, malgré les croisements, les occlusions et les détections manquées.
@@ -55,10 +55,10 @@ suppose de relier les détections dans le temps, malgré les croisements, les oc
 **Le CPU impose des compromis.** Sans GPU, chaque choix compte : taille du modèle, seuil de confiance, nombre de
 confirmations avant de valider une trajectoire. Ces réglages doivent pouvoir changer sans toucher au code.
 
-**Un agent de code improvise si on le laisse faire.** Une demande vague produit une architecture arbitraire, des
-valeurs en dur et des dépendances GPU implicites. Le code fonctionne peut-être, mais il ne se maintient pas.
+**Un agent de code improvise si on le laisse faire.** Une demande vague donne une architecture arbitraire, des valeurs
+en dur et des dépendances GPU implicites. Le code tourne peut-être, mais personne ne voudra le maintenir.
 
-## Les pistes écartées
+## Les options qui ne tenaient pas
 
 | Option | Pourquoi je l'ai écartée |
 |---|---|
@@ -66,7 +66,7 @@ valeurs en dur et des dépendances GPU implicites. Le code fonctionne peut-être
 | Un modèle de détection plus gros (YOLO11 medium ou large) | Trop lent sur CPU ; gardé comme option de configuration |
 | Une solution sur GPU dans le cloud | Hors des contraintes du projet |
 
-## L'architecture retenue
+## Une page de spécification, puis le code
 
 ```text
 config.yaml ─► main.py
@@ -81,18 +81,18 @@ config.yaml ─► main.py
         draw_utils (boîtes, identifiants, trajectoires) ─► vidéo annotée
 ```
 
-**La spécification fixait l'arborescence**, un module par responsabilité : détection, suivi, utilitaires de
-géométrie et de vidéo, visualisation. Chaque classe y avait son rôle, ses entrées et ses sorties.
+**La spécification fixe l'arborescence**, un module par responsabilité : détection, suivi, utilitaires de géométrie
+et de vidéo, visualisation. Chaque classe y a son rôle, ses entrées et ses sorties.
 
-**Toute la configuration est dans un YAML** : modèle, seuils de confiance et d'IoU, classes suivies, paramètres de
-DeepSORT (`max_age`, `n_init`, `max_iou_distance`), source vidéo. Passer d'une vidéo à la webcam ou d'un modèle
-Nano à un modèle Medium se fait sans toucher au code.
+**Toute la configuration vit dans un YAML** : modèle, seuils de confiance et d'IoU, classes suivies, paramètres de
+DeepSORT (`max_age`, `n_init`, `max_iou_distance`), source vidéo. Passer d'une vidéo à la webcam, ou d'un modèle Nano à
+un modèle Medium, se fait sans toucher au code.
 
-**Le CPU est forcé explicitement**, pour qu'aucune bibliothèque ne cherche un GPU par défaut.
+**Le CPU est forcé explicitement**, pour qu'aucune bibliothèque n'aille chercher un GPU par défaut.
 
-**Une section de la spécification s'adressait à Claude Code** : typage obligatoire de toutes les fonctions,
-gestion d'erreurs sur le chargement des fichiers et des modèles, opérations vectorielles NumPy plutôt que des
-boucles imbriquées, création automatique du dossier de sortie.
+**Une section de la spécification s'adresse à l'agent de code** : typage obligatoire de toutes les fonctions, gestion
+d'erreurs sur le chargement des fichiers et des modèles, opérations vectorielles NumPy plutôt que des boucles
+imbriquées, création automatique du dossier de sortie.
 
 **Un script d'entraînement séparé** permet d'affiner le détecteur sur le jeu de données MOT20, avec ses
 hyperparamètres en ligne de commande.
@@ -104,8 +104,3 @@ identifiants et trajectoires, et peut être affiné sur MOT20. La documentation 
 8 à 12 images par seconde avec YOLO11 Nano sur un processeur de type Intel i7 ou Apple M1.
 
 [À CONFIRMER : images par seconde mesurées sur la machine utilisée, résultat obtenu au module.]
-
-## Ce que je referais différemment
-
-Les performances du README sont des valeurs attendues, pas des mesures. La spécification aurait pu exiger un script
-de mesure du débit et de la qualité du suivi, pour que ces chiffres soient produits par le code plutôt qu'annoncés.

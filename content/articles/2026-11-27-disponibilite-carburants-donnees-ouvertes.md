@@ -2,12 +2,13 @@
 title: "Voir les ruptures de carburant autour de soi avec les données ouvertes de l'État"
 description: "Un widget macOS qui affiche sur une carte IGN la disponibilité et le prix des carburants, à partir du flux officiel mis à jour toutes les 10 minutes, sans clé API ni dépendance."
 date: 2026-11-27
+lastmod: 2026-11-29
 slug: disponibilite-carburants-donnees-ouvertes
 tags: [Données ouvertes, Architecture logicielle, Agentic coding]
 keywords: [prix des carburants, open data, data.economie.gouv.fr, IGN, Übersicht, Node.js, architecture hexagonale]
 tldr: "Le flux officiel des prix des carburants indique aussi les ruptures, station par station. Un cœur Node.js sans dépendance transforme ce flux en un JSON d'affichage, et un widget de bureau se contente de le dessiner sur une carte IGN. Aucune clé API, aucun serveur."
 problem: "Savoir, avant de prendre la voiture, quelles stations autour de soi ont encore le carburant voulu et à quel prix."
-context: "Outil personnel open source pour macOS, construit en agentic coding avec Claude Code."
+context: "Outil personnel open source pour macOS, développé en agentic coding."
 constraints:
   - "Uniquement des données officielles et ouvertes, sans clé API"
   - "Aucune dépendance npm à installer"
@@ -38,27 +39,28 @@ linkedin_post: |
 ---
 Le flux officiel des prix des carburants publie aussi les ruptures, station par station, toutes les dix minutes.
 J'en ai fait pump-radar, un widget de bureau macOS qui affiche sur une carte IGN la disponibilité et le prix des
-carburants autour de soi, sans clé API, sans serveur et sans dépendance npm. Le besoin est simple ; l'intérêt est
-dans la séparation stricte entre les données, la logique et l'affichage.
+carburants autour de soi, sans clé API, sans serveur et sans dépendance npm. Le besoin est simple ; tout l'intérêt
+est dans la séparation stricte entre les données, la logique et l'affichage.
 
-## La situation
+## « Où reste-t-il du gazole ? »
 
 Avant de prendre la voiture, la question n'est pas seulement « où est-ce le moins cher ? » mais « où reste-t-il le
-carburant que je veux ? ». Les sites officiels répondent station par station ; le widget donne la réponse d'un
-coup d'œil, sur le bureau. [À CONFIRMER : contexte qui a motivé le projet]
+carburant que je veux ? ». Les sites officiels répondent station par station. Le widget, lui, répond d'un coup d'œil,
+directement sur le bureau. L'idée : répondre à un besoin sur le moment, et
+montrer que je sais livrer une réponse contre la montre.
 
-## Pourquoi c'est plus difficile qu'il n'y paraît
+## Des données ouvertes… avec leurs trous
 
 **Les données sont incomplètes à leur manière.** Le flux officiel donne prix et ruptures, mais ni le nom ni
-l'enseigne des stations. Certains prix datent de plusieurs jours.
+l'enseigne des stations. Et certains prix datent de plusieurs jours.
 
-**Un widget de bureau est un environnement contraint.** Übersicht exécute une commande et affiche son résultat : pas
+**Un widget de bureau, c'est un environnement étroit.** Übersicht exécute une commande et affiche son résultat : pas
 de serveur, peu d'outils de test, rechargement à chaque modification de fichier.
 
-**Le dépôt est public.** La configuration par défaut contient un point de référence géographique ; il ne doit jamais
-s'agir du domicile.
+**Le dépôt est public.** La configuration par défaut contient un point de référence géographique, et ce point ne doit
+jamais être le domicile.
 
-## Les pistes écartées
+## Ce qui ne collait pas
 
 | Option | Pourquoi je l'ai écartée |
 |---|---|
@@ -66,7 +68,7 @@ s'agir du domicile.
 | Une API commerciale de carburants | Clé, quota et coût pour une donnée publique et gratuite |
 | Tout coder dans le composant du widget | Logique impossible à tester sans lancer l'affichage |
 
-## L'architecture retenue
+## Un cœur testable, un affichage qui ne fait que dessiner
 
 ```text
 config.json ─► core/main.mjs ─► adapters : API prix-carburants, API communes, tuiles IGN, position
@@ -78,29 +80,24 @@ config.json ─► core/main.mjs ─► adapters : API prix-carburants, API comm
 ```
 
 **Les adaptateurs** isolent chaque source : le flux des prix et des ruptures, l'API Découpage administratif pour les
-communes, la Géoplateforme IGN pour le fond de carte. Toutes sont publiques et sans clé.
+communes, la Géoplateforme IGN pour le fond de carte. Toutes publiques, toutes sans clé.
 
-**Le domaine** porte les règles métier : une pastille verte quand tous les carburants suivis sont disponibles, orange
-en cas de rupture partielle, rouge quand rien n'est disponible, grise quand la station ne vend aucun d'eux. Un prix
-de plus de 24 heures est grisé.
+**Le domaine** porte les règles métier, avec un code couleur simple : vert quand tous les carburants suivis sont
+disponibles, orange en cas de rupture partielle, rouge quand il n'y a plus rien, gris quand la station n'en vend
+aucun. Un prix de plus de 24 heures est grisé.
 
-**La couche applicative** construit la vue : stations dans un rayon donné, liste fixe de stations, recherche par
-ville avec suggestions, par code postal ou par identifiant.
+**La couche applicative** construit la vue : stations dans un rayon donné, liste fixe de stations, recherche par ville
+avec suggestions, par code postal ou par identifiant.
 
-**L'affichage** ne fait que dessiner le JSON reçu : carte interactive (glisser, zoomer, bulle par station avec lien
+**L'affichage** se contente de dessiner le JSON reçu : carte interactive (glisser, zoomer, bulle par station avec lien
 d'itinéraire), liste et menu. Toute la logique se teste avec le lanceur de tests intégré à Node, sans rien installer.
 
-Un petit lanceur Finder, `Essence.app`, installe le lien du widget s'il manque, démarre Übersicht et trace chaque
-lancement dans un journal.
+Bonus : un petit lanceur Finder, `Essence.app`, installe le lien du widget s'il manque, démarre Übersicht et note
+chaque lancement dans un journal.
 
 ## Ce que ça a donné
 
-Un widget publié en open source sur GitHub, avec une documentation d'installation, un
-document de conception détaillé et une suite de tests sans dépendance.
+Un widget publié en open source sur GitHub, avec une documentation d'installation, un document de conception détaillé
+et une suite de tests sans dépendance.
 
 [À CONFIRMER : usage réel, retours d'utilisateurs.]
-
-## Ce que je referais différemment
-
-La carte interactive n'est pas couverte par les tests automatiques : le README décrit une recette manuelle. Extraire
-davantage de la logique de la carte vers le cœur testable réduirait cette part de vérification à la main.

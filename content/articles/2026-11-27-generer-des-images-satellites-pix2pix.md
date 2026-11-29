@@ -2,6 +2,7 @@
 title: "Générer une image satellite à partir d'un plan de bâtiments avec Pix2Pix"
 description: "Un GAN conditionnel (U-Net + PatchGAN) entraîné sur le jeu Inria Aerial Image Labeling transforme un masque de bâtiments en image satellite, avec quatre styles d'environnement."
 date: 2026-11-27
+lastmod: 2026-11-28
 slug: generer-des-images-satellites-pix2pix
 tags: [Vision par ordinateur, Architecture IA]
 keywords: [Pix2Pix, GAN conditionnel, U-Net, PatchGAN, image satellite, Inria Aerial Image Labeling, PSNR]
@@ -37,33 +38,33 @@ linkedin_post: |
   #ComputerVision #DeepLearning #ArchitectureIA
 ---
 Pour le module RCP211, j'ai entraîné un GAN conditionnel de type Pix2Pix qui transforme une carte binaire de
-bâtiments en image satellite. Le réseau est classique, un générateur U-Net face à un discriminateur PatchGAN. Le
-travail a surtout porté sur ce qui l'entoure : préparation des tuiles, critère d'arrêt, reprise d'entraînement et
+bâtiments en image satellite. Le réseau est classique : un générateur U-Net face à un discriminateur PatchGAN. Le vrai
+travail a porté sur tout ce qui l'entoure : préparation des tuiles, critère d'arrêt, reprise d'entraînement et
 génération à partir d'un plan dessiné à la main.
 
-## La situation
+## Du noir et blanc à la vue du ciel
 
-Le point de départ est un masque en noir et blanc : blanc là où il y a un bâtiment, noir ailleurs. L'objectif est
-d'en tirer une image qui ressemble à une vue satellite réelle, avec toits, routes et végétation crédibles.
+Au départ, un masque tout simple : blanc là où il y a un bâtiment, noir ailleurs. À l'arrivée, il faut une image qui
+ressemble à une vraie vue satellite, avec des toits, des routes et de la végétation crédibles.
 
-Le jeu de données Inria Aerial Image Labeling fournit exactement ces paires : des tuiles aériennes et leurs masques
-de bâtiments.
+Le jeu de données Inria Aerial Image Labeling fournit exactement ces paires : des tuiles aériennes et leurs masques de
+bâtiments.
 
-## Pourquoi c'est plus difficile qu'il n'y paraît
+## Un GAN ne sait pas quand s'arrêter
 
-**Un GAN ne dit pas quand il a fini.** Les pertes du générateur et du discriminateur oscillent l'une contre l'autre.
-Il faut une mesure externe pour savoir si les images s'améliorent.
+**Il faut un juge extérieur.** Les pertes du générateur et du discriminateur oscillent l'une contre l'autre. Pour
+savoir si les images s'améliorent vraiment, il faut une mesure indépendante.
 
 **Les tuiles sont trop grandes pour le réseau.** Elles doivent être découpées et redimensionnées sans que l'image et
-son masque se décalent.
+son masque se décalent d'un pixel.
 
 **L'entraînement est long.** Deux cents époques par défaut, des checkpoints de plusieurs centaines de mégaoctets : il
-faut pouvoir s'arrêter et reprendre sans perdre le travail.
+faut pouvoir s'arrêter et reprendre sans rien perdre.
 
-**Le plan d'entrée réel n'est pas une tuile du jeu de données.** Un plan dessiné à la main n'a ni la taille ni les
-proportions des données d'entraînement.
+**Un plan dessiné à la main n'est pas une tuile du jeu de données.** Il n'a ni la taille ni les proportions des
+données d'entraînement.
 
-## Les pistes écartées
+## Les fausses bonnes idées
 
 | Option | Pourquoi je l'ai écartée |
 |---|---|
@@ -71,7 +72,7 @@ proportions des données d'entraînement.
 | S'arrêter sur la perte du générateur | Peu fiable pour un GAN : la perte ne reflète pas la qualité perçue |
 | Une seule taille d'image figée | Trop rigide ; le projet gère 256 et 512 pixels |
 
-## L'architecture retenue
+## Le pipeline, du masque à l'image
 
 ```text
 tuile Inria (image + masque) ─► 4 patches ─► redimensionnement (256 ou 512)
@@ -85,17 +86,17 @@ tuile Inria (image + masque) ─► 4 patches ─► redimensionnement (256 ou 5
                                          └─► meilleur modèle, arrêt après 20 validations sans progrès
 ```
 
-**Les données** : 20 % des tuiles sont réservées à la validation, et chaque tuile fournit quatre patches.
+**Les données** : 20 % des tuiles sont mises de côté pour la validation, et chaque tuile fournit quatre patches.
 
-**L'entraînement** combine la perte adversaire et une perte L1 pondérée par 100, pour que l'image générée reste
-fidèle au plan. Le PSNR de validation choisit le meilleur modèle et déclenche l'arrêt précoce.
+**L'entraînement** combine la perte adversaire et une perte L1 pondérée par 100, pour que l'image générée reste fidèle
+au plan. Le PSNR (rapport signal sur bruit de crête) mesuré en validation choisit le meilleur modèle et déclenche
+l'arrêt précoce.
 
-**La reprise** se fait depuis n'importe quel checkpoint périodique, et le calcul utilise automatiquement CUDA, le GPU
-d'un Mac Apple Silicon (MPS) ou le CPU.
+**La reprise** se fait depuis n'importe quel checkpoint périodique, et le calcul choisit tout seul entre CUDA, le GPU
+d'un Mac Apple Silicon (MPS) et le CPU.
 
 **La génération** détecte l'architecture (256 ou 512) depuis le checkpoint, redimensionne le plan d'entrée en
-conséquence, et propose quatre styles d'environnement : urbain, maritime, nature et par défaut, avec un agrandissement
-optionnel.
+conséquence et propose quatre ambiances : urbain, maritime, nature et par défaut, avec un agrandissement optionnel.
 
 ## Ce que ça a donné
 
@@ -103,8 +104,3 @@ Un pipeline complet : entraînement reprenable, échantillons générés à chaq
 optionnel dans Weights & Biases, génération depuis un plan quelconque et tests unitaires.
 
 [À CONFIRMER : PSNR de validation obtenu, nombre d'époques réellement entraînées, exemples d'images à publier.]
-
-## Ce que je referais différemment
-
-Le PSNR mesure une fidélité pixel par pixel, alors que l'œil juge surtout le réalisme des textures. Une mesure
-perceptuelle en complément aiderait à choisir le meilleur modèle. [À CONFIRMER]
