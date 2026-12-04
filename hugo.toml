@@ -23,13 +23,16 @@ removePathAccents = true
     "https://www.linkedin.com/in/vigouroux-romain-ai-architect",
     "https://medium.com/@say_yellow",
     "https://github.com/Rovig",
+    "https://www.credly.com/users/vigouroux-romain",
   ]
-  # Certifications (schema.org hasCredential). Une entrée par certification obtenue,
-  # idéalement avec l'URL publique du badge (Credly, Google Cloud, Anthropic…).
-  # Rien n'est émis tant que la liste est vide.
+  # Certifications (schema.org hasCredential), avec l'URL publique du badge Credly.
+  # Uniquement les certifications en cours de validité (pas les skill badges).
   credentials = [
-    # { name = "Professional Cloud Architect", issuer = "Google Cloud", url = "https://www.credly.com/badges/..." },
-    # { name = "Claude Certified Developer – Professional", issuer = "Anthropic", url = "https://..." },
+    { name = "Claude Certified Architect – Professional", issuer = "Anthropic", url = "https://www.credly.com/badges/4ff789f8-f1bc-45a7-8924-e2007139c0f4" },
+    { name = "Generative AI Leader", issuer = "Google Cloud", url = "https://www.credly.com/badges/2a5bf1d9-2034-47b5-837e-efcb92ea0ea1" },
+    { name = "Associate Data Practitioner", issuer = "Google Cloud", url = "https://www.credly.com/badges/41158809-911a-4ce3-a7e4-fa242587e0fd" },
+    { name = "Cloud Digital Leader", issuer = "Google Cloud", url = "https://www.credly.com/badges/1b1200fe-41e1-48f0-990c-dec158caf736" },
+    { name = "Professional Scrum Product Owner II (PSPO II)", issuer = "Scrum.org", url = "https://www.credly.com/badges/405225ad-fe59-44d5-a69a-597e116b8129" },
   ]
   # Clé IndexNow (Bing — qui alimente aussi la recherche de ChatGPT et Copilot).
   # Génère-la avec : python3 -c "import uuid; print(uuid.uuid4().hex)"
