@@ -4,8 +4,20 @@
 {{- $websiteID := printf "%s#website" site.Home.Permalink -}}
 {{- $about := site.GetPage "/a-propos" -}}
 {{- $person := dict "@type" "Person" "@id" $personID "name" site.Params.author "url" (printf "%s/" $base) "jobTitle" site.Params.jobTitle "sameAs" site.Params.sameAs -}}
+{{- /* Employeur : présent sur toutes les pages, y compris la Person réduite des articles. */ -}}
+{{- with site.Params.worksFor }}{{ $person = merge $person (dict "worksFor" (dict "@type" "Organization" "name" .name "url" .url)) }}{{ end -}}
 {{- $personFull := merge $person (dict "description" site.Params.bio "knowsAbout" site.Params.knowsAbout "image" (absURL site.Params.image) "homeLocation" (dict "@type" "Country" "name" site.Params.location)) -}}
 {{- with $about }}{{ $personFull = merge $personFull (dict "mainEntityOfPage" .Permalink) }}{{ end -}}
+{{- /* Certifications : émises seulement si params.credentials est renseigné. */ -}}
+{{- with site.Params.credentials }}
+  {{- $creds := slice }}
+  {{- range . }}
+    {{- $c := dict "@type" "EducationalOccupationalCredential" "name" .name "credentialCategory" "certification" "recognizedBy" (dict "@type" "Organization" "name" .issuer) }}
+    {{- with .url }}{{ $c = merge $c (dict "url" .) }}{{ end }}
+    {{- $creds = $creds | append $c }}
+  {{- end }}
+  {{- $personFull = merge $personFull (dict "hasCredential" $creds) }}
+{{- end -}}
 
 {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" (i18n "home") "item" site.Home.Permalink) -}}
 {{- if and .IsPage (eq .Section "articles") }}

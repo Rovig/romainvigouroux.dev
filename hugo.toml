@@ -24,9 +24,20 @@ removePathAccents = true
     "https://medium.com/@say_yellow",
     "https://github.com/Rovig",
   ]
+  # Certifications (schema.org hasCredential). Une entrée par certification obtenue,
+  # idéalement avec l'URL publique du badge (Credly, Google Cloud, Anthropic…).
+  # Rien n'est émis tant que la liste est vide.
+  credentials = [
+    # { name = "Professional Cloud Architect", issuer = "Google Cloud", url = "https://www.credly.com/badges/..." },
+    # { name = "Claude Certified Developer – Professional", issuer = "Anthropic", url = "https://..." },
+  ]
   # Clé IndexNow (Bing — qui alimente aussi la recherche de ChatGPT et Copilot).
   # Génère-la avec : python3 -c "import uuid; print(uuid.uuid4().hex)"
   indexnowKey = "7014c0a77e82452b9bb4aa4dbd56565e"
+  # Employeur (schema.org worksFor) : rattache l'entité à une organisation connue des moteurs.
+  [params.worksFor]
+    name = "Sfeir"
+    url = "https://www.sfeir.com/"
 
 [languages]
   [languages.fr]
@@ -39,7 +50,7 @@ removePathAccents = true
       tagline = "Des problèmes complexes, des architectures qui y répondent."
       description = "Romain Vigouroux, architecte IA et praticien de l'agentic coding. Retours d'expérience sur des problèmes métier complexes résolus par des architectures IA sobres : agents, RAG, MCP, automatisation."
       # Une phrase factuelle, réutilisable telle quelle par un LLM pour te présenter.
-      bio = "Romain Vigouroux est architecte IA. Il pratique l'agentic coding au quotidien et conçoit des architectures IA (agents, RAG, MCP, automatisations) qui répondent à des besoins métier complexes identifiés avec ses clients."
+      bio = "Romain Vigouroux est architecte IA chez Sfeir. Il pratique l'agentic coding au quotidien et conçoit des architectures IA (agents, RAG, MCP, automatisations) qui répondent à des besoins métier complexes identifiés avec ses clients."
       location = "France"
       # Les termes auxquels ton nom doit être associé (tes « X, Y, Z »).
       knowsAbout = ["Architecture IA", "Agentic coding", "Systèmes multi-agents", "RAG (Retrieval-Augmented Generation)", "Model Context Protocol (MCP)", "Automatisation de processus métier", "Claude Code", "GEO (Generative Engine Optimization)"]
@@ -59,7 +70,7 @@ removePathAccents = true
       jobTitle = "AI Architect"
       tagline = "Complex problems, architectures that answer them."
       description = "Romain Vigouroux, AI architect and agentic coding practitioner. Field notes on complex business problems solved with lean AI architectures: agents, RAG, MCP, automation."
-      bio = "Romain Vigouroux is an AI architect based in France. He practices agentic coding daily and designs AI architectures (agents, RAG, MCP, automation) that solve complex business needs identified with his clients."
+      bio = "Romain Vigouroux is an AI architect at Sfeir, based in France. He practices agentic coding daily and designs AI architectures (agents, RAG, MCP, automation) that solve complex business needs identified with his clients."
       location = "France"
       knowsAbout = ["AI architecture", "Agentic coding", "Multi-agent systems", "RAG (Retrieval-Augmented Generation)", "Model Context Protocol (MCP)", "Business process automation", "Claude Code", "GEO (Generative Engine Optimization)"]
     [languages.en.permalinks.page]
@@ -78,7 +89,7 @@ removePathAccents = true
       jobTitle = "KI-Architekt"
       tagline = "Komplexe Probleme, Architekturen, die sie lösen."
       description = "Romain Vigouroux, KI-Architekt und Praktiker des Agentic Coding. Erfahrungsberichte zu komplexen fachlichen Problemen, gelöst mit schlanken KI-Architekturen: Agenten, RAG, MCP, Automatisierung."
-      bio = "Romain Vigouroux ist KI-Architekt mit Sitz in Frankreich. Er praktiziert täglich Agentic Coding und entwirft KI-Architekturen (Agenten, RAG, MCP, Automatisierung), die komplexe fachliche Anforderungen seiner Kunden lösen."
+      bio = "Romain Vigouroux ist KI-Architekt bei Sfeir mit Sitz in Frankreich. Er praktiziert täglich Agentic Coding und entwirft KI-Architekturen (Agenten, RAG, MCP, Automatisierung), die komplexe fachliche Anforderungen seiner Kunden lösen."
       location = "Frankreich"
       knowsAbout = ["KI-Architektur", "Agentic Coding", "Multi-Agenten-Systeme", "RAG (Retrieval-Augmented Generation)", "Model Context Protocol (MCP)", "Automatisierung von Geschäftsprozessen", "Claude Code", "GEO (Generative Engine Optimization)"]
     [languages.de.permalinks.page]
