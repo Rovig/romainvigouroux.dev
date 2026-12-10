@@ -1,0 +1,21 @@
+<!-- Usines agentiques souveraines : un grenier fortifié (kura) sur son île, porte scellée, entouré de vagues ; la donnée reste à l'abri. -->
+<g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+  <path d="M4 16q8-6 16 0t16 0"/>
+  <path d="M62 10q8-6 16 0t16 0"/>
+</g>
+<circle cx="82" cy="28" r="7" fill="currentColor"/>
+<path fill="currentColor" d="M8 74q10-14 24-12 8-12 22-10 14-6 24 6 12 2 16 16z"/>
+<path fill="currentColor" d="M26 34l24-12 24 12z"/>
+<rect x="30" y="34" width="40" height="5" fill="currentColor"/>
+<rect x="33" y="39" width="34" height="24" class="p" stroke="currentColor" stroke-width="1.4"/>
+<path fill="currentColor" d="M33 52h34v11H33z"/>
+<g class="p-stroke" fill="none" stroke-width=".8"><path d="M33 55.5h34M33 59h34"/></g>
+<rect x="44" y="43" width="12" height="20" fill="currentColor"/>
+<g class="p-stroke" fill="none" stroke-width="1"><path d="M50 43v20M44 50h12"/></g>
+<circle cx="50" cy="56" r="1.6" class="p"/>
+<g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+  <path d="M0 80q6-4 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/>
+  <path d="M0 87h100"/>
+  <path d="M6 93q6-4 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0"/>
+</g>
+<path fill="currentColor" d="M2 84q6-10 14-6-6 0-8 6zM84 84q6-10 14-6-6 0-8 6z"/>
