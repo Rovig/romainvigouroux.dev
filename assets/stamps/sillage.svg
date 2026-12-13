@@ -1,0 +1,18 @@
+<!-- Le ménage confié aux invités : un robot aspirateur avance en laissant derrière lui son trajet en zigzag ; dans le ciel, une manette passe comme un nuage. -->
+<g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+  <path d="M2 30q7-6 14 0t14 0"/>
+  <path d="M70 30q7-6 14 0t14 0"/>
+</g>
+<path fill="currentColor" d="M34 8h32q9 0 11 9l3 13q1 6-3 7-4 1-7-4l-4-6H34l-4 6q-3 5-7 4-4-1-3-7l3-13q2-9 11-9z"/>
+<g class="p"><rect x="30.5" y="15" width="9" height="3" rx=".6"/><rect x="33.5" y="12" width="3" height="9" rx=".6"/></g>
+<g class="p"><circle cx="64" cy="13" r="1.8"/><circle cx="68.5" cy="17" r="1.8"/><circle cx="59.5" cy="17" r="1.8"/><circle cx="64" cy="21" r="1.8"/></g>
+<g class="p"><circle cx="44" cy="22" r="2.6"/><circle cx="56" cy="22" r="2.6"/></g>
+<g fill="none" stroke="currentColor" stroke-width=".9"><path d="M0 92h100M60 92v8"/></g>
+<path fill="currentColor" d="M36 58q0-8 26-8t26 8v8q0 9-26 9T36 66z"/>
+<path class="p-stroke" fill="none" stroke-width="1.1" d="M36 61q0 8 26 8t26-8"/>
+<ellipse cx="62" cy="57" rx="20" ry="5" fill="none" class="p-stroke" stroke-width=".8"/>
+<rect x="64" y="49" width="10" height="6" rx="1" fill="currentColor"/>
+<ellipse cx="69" cy="49" rx="5" ry="1.8" class="p"/>
+<g fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.4 2" stroke-linecap="round"><path d="M40 70H6l6 6h30l-4 4H4l6 6h34"/></g>
+<g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M30 58q-5-4-11-2M32 63q-6-3-12 0"/></g>
+<g fill="currentColor"><circle cx="93" cy="66" r="1"/><circle cx="96" cy="61" r=".8"/><circle cx="91" cy="60" r=".7"/><circle cx="97" cy="69" r=".7"/></g>
