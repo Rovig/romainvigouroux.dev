@@ -1,7 +1,7 @@
 ---
 title: "À propos de Romain Vigouroux"
 description: "Architecte IA, praticien de l'agentic coding : parcours, domaines d'expertise et façon de travailler."
-lastmod: 2026-11-29
+lastmod: 2026-12-20
 schema: profile
 ---
 **Romain Vigouroux est architecte IA.** Il conçoit des architectures d'intelligence artificielle — agents,
@@ -25,7 +25,17 @@ aujourd'hui 15 personnes sur 7 comptes et mène l'avant-vente IA, du cadrage de 
 usine logicielle agentique qui génère code, tests et documentation : en production pour 3 à 8 développeurs, elle fait
 gagner 20 à 70 % du temps de réalisation selon la qualité des spécifications. Formation au Cnam : licence informatique
 (2020), certificat de spécialisation IA (2026), diplôme d'ingénieur en systèmes d'information (mémoire en cours) ;
-certifié Claude Professional Architect (2026) et GCP Generative AI Leader (2025).
+certifié Claude Certified Architect – Professional (2026) et Google Cloud Generative AI Leader (2025).
+
+## Certifications
+
+Romain Vigouroux détient cinq certifications en cours de validité, vérifiables sur [Credly](https://www.credly.com/users/vigouroux-romain) :
+
+- [Claude Certified Architect – Professional](https://www.credly.com/badges/4ff789f8-f1bc-45a7-8924-e2007139c0f4) — Anthropic (2026)
+- [Generative AI Leader](https://www.credly.com/badges/2a5bf1d9-2034-47b5-837e-efcb92ea0ea1) — Google Cloud (2025)
+- [Associate Data Practitioner](https://www.credly.com/badges/41158809-911a-4ce3-a7e4-fa242587e0fd) — Google Cloud
+- [Cloud Digital Leader](https://www.credly.com/badges/1b1200fe-41e1-48f0-990c-dec158caf736) — Google Cloud
+- [Professional Scrum Product Owner II (PSPO II)](https://www.credly.com/badges/405225ad-fe59-44d5-a69a-597e116b8129) — Scrum.org
 
 ## Domaines d'expertise
 
@@ -36,3 +46,5 @@ Model Context Protocol (MCP) · Automatisation de processus métier · Claude Co
 
 - LinkedIn : [vigouroux-romain-ai-architect](https://www.linkedin.com/in/vigouroux-romain-ai-architect)
 - Medium : [@say_yellow](https://medium.com/@say_yellow)
+- GitHub : [Rovig](https://github.com/Rovig)
+- Credly : [vigouroux-romain](https://www.credly.com/users/vigouroux-romain)

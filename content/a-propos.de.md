@@ -2,7 +2,7 @@
 title: "Über Romain Vigouroux"
 slug: ueber-mich
 description: "KI-Architekt und Praktiker des Agentic Coding: Werdegang, Fachgebiete und Arbeitsweise."
-lastmod: 2026-11-29
+lastmod: 2026-12-20
 schema: profile
 ---
 **Romain Vigouroux ist KI-Architekt.** Er entwirft Architekturen für künstliche Intelligenz – Agenten,
@@ -27,8 +27,18 @@ Personen auf 7 Kundenkonten und verantwortet den KI-Presales, von der Eingrenzun
 Concept. Er hat eine agentische Softwarefabrik konzipiert, die Code, Tests und Dokumentation erzeugt: im
 Produktiveinsatz für 3 bis 8 Entwickler, mit 20 bis 70 % Zeitersparnis bei der Umsetzung, je nach Qualität der
 Spezifikationen. Ausbildung am Cnam: Licence (Bachelor) in Informatik (2020), KI-Spezialisierungszertifikat (2026),
-Ingenieurdiplom in Informationssystemen (Abschlussarbeit läuft); zertifiziert als Claude Professional Architect (2026)
-und GCP Generative AI Leader (2025).
+Ingenieurdiplom in Informationssystemen (Abschlussarbeit läuft); zertifiziert als Claude Certified Architect – Professional (2026)
+und Google Cloud Generative AI Leader (2025).
+
+## Zertifizierungen
+
+Romain Vigouroux hält fünf gültige Zertifizierungen, überprüfbar auf [Credly](https://www.credly.com/users/vigouroux-romain):
+
+- [Claude Certified Architect – Professional](https://www.credly.com/badges/4ff789f8-f1bc-45a7-8924-e2007139c0f4) — Anthropic (2026)
+- [Generative AI Leader](https://www.credly.com/badges/2a5bf1d9-2034-47b5-837e-efcb92ea0ea1) — Google Cloud (2025)
+- [Associate Data Practitioner](https://www.credly.com/badges/41158809-911a-4ce3-a7e4-fa242587e0fd) — Google Cloud
+- [Cloud Digital Leader](https://www.credly.com/badges/1b1200fe-41e1-48f0-990c-dec158caf736) — Google Cloud
+- [Professional Scrum Product Owner II (PSPO II)](https://www.credly.com/badges/405225ad-fe59-44d5-a69a-597e116b8129) — Scrum.org
 
 ## Fachgebiete
 
@@ -39,3 +49,5 @@ Model Context Protocol (MCP) · Automatisierung von Geschäftsprozessen · Claud
 
 - LinkedIn: [vigouroux-romain-ai-architect](https://www.linkedin.com/in/vigouroux-romain-ai-architect)
 - Medium: [@say_yellow](https://medium.com/@say_yellow)
+- GitHub: [Rovig](https://github.com/Rovig)
+- Credly: [vigouroux-romain](https://www.credly.com/users/vigouroux-romain)

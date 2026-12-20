@@ -3,6 +3,10 @@
 > {{ site.Params.bio }}
 
 {{ i18n "what_i_do" }}: {{ delimit site.Params.knowsAbout ", " }}.
+{{ with site.Params.worksFor }}Employer: {{ .name }} ({{ .url }})
+{{ end }}{{ with site.Params.credentials }}Certifications:
+{{ range . }}- {{ .name }} ({{ .issuer }}): {{ .url }}
+{{ end }}{{ end }}Profiles: {{ delimit site.Params.sameAs ", " }}
 LinkedIn: {{ site.Params.linkedin }}
 Full text in one file: {{ site.Home.Permalink }}llms-full.txt
 Other languages:
