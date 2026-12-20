@@ -1,0 +1,17 @@
+<!-- Rattle : un hochet posé sous la lune, sa tête marquée d'une coche, entre bandes de nuages et vagues ; le code arrive vérifié. -->
+<circle cx="78" cy="20" r="11" fill="currentColor"/>
+<g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+  <path d="M4 18q7-5 14 0t14 0t14 0"/>
+  <path d="M10 28q7-5 14 0t14 0"/>
+</g>
+<g fill="currentColor">
+  <circle cx="40" cy="56" r="17"/>
+  <path d="M51.5 66.5l4-4 22 22-4 4z"/>
+</g>
+<circle cx="80" cy="90" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/>
+<path class="p-stroke" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M31 56l6 6 12-13"/>
+<g class="p"><circle cx="30" cy="46" r="1.6"/><circle cx="51" cy="48" r="1.6"/><circle cx="34" cy="67" r="1.6"/></g>
+<g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+  <path d="M0 96q6-3 12 0t12 0t12 0t12 0t12 0"/>
+  <path d="M4 88q6-3 12 0t12 0"/>
+</g>
