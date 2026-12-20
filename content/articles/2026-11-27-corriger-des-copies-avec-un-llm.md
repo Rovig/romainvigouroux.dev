@@ -1,8 +1,8 @@
 ---
-title: "Corriger 72 copies d'anglais avec un LLM, sans lui confier la note"
+title: "72 copies d'anglais et un LLM : tout confié, sauf le stylo rouge"
 description: "Un correcteur de copies où l'IA repère et explique les fautes, mais où le code calcule la note, vérifie chaque citation et protège les données d'élèves mineurs."
 date: 2026-11-27
-lastmod: 2026-11-29
+lastmod: 2026-12-20
 slug: corriger-des-copies-avec-un-llm
 tags: [Architecture IA, Agentic coding, LLM local]
 keywords: [correction automatique, LLM, Ollama, RGPD, éducation, sortie structurée JSON, architecture IA]
@@ -45,6 +45,10 @@ J'ai construit pour une professeure d'anglais de collège un correcteur de copie
 chaque élève, mais où le code garde la main sur tout ce qui doit être exact : la note, les citations, la mise en
 page et la protection des données. Résultat : 72 copies corrigées avec une correction individuelle par élève, et
 une architecture prête à passer sur un modèle local.
+
+Le modèle propose des points critère par critère, avec la confiance d'un GPS qui vous envoie dans un
+champ. Le code fait l'addition, parce qu'on ne laisse pas une IA calculer un total sans surveillance. Et la
+professeure a le dernier mot, comme toujours.
 
 ## Des soirées entières à chaque devoir
 

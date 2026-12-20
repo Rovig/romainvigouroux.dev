@@ -1,8 +1,8 @@
 ---
-title: "Grading 72 English essays with an LLM, without letting it decide the grade"
+title: "72 English essays and an LLM: it gets everything but the red pen"
 description: "An essay grader where AI finds and explains mistakes, while code computes the grade, checks every quote and protects minors' data."
 date: 2026-11-27
-lastmod: 2026-11-29
+lastmod: 2026-12-20
 slug: grading-essays-with-an-llm
 tags: [AI architecture, Agentic coding, Local LLM]
 keywords: [automated grading, LLM, Ollama, GDPR, education, structured JSON output, AI architecture]
@@ -29,6 +29,10 @@ faq:
 For a secondary-school English teacher, I built an essay grader where an LLM analyses each student's text, but code
 keeps control of everything that has to be exact: the grade, the quotes, the layout and data protection. The result:
 72 essays graded, each with an individual correction, and an architecture ready to move to a local model.
+
+The model suggests points criterion by criterion, with all the confidence of a satnav steering you into a
+field. Code does the adding up, because you don't let an AI total a grade unsupervised. And the teacher has the
+final say, as always.
 
 ## Whole evenings for every assignment
 

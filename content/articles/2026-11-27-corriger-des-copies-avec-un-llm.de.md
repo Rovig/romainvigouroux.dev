@@ -1,8 +1,8 @@
 ---
-title: "72 Englisch-Aufsätze mit einem LLM korrigieren, ohne ihm die Note zu überlassen"
+title: "72 Englisch-Aufsätze und ein LLM: alles erlaubt, außer dem Rotstift"
 description: "Ein Korrekturwerkzeug, bei dem die KI Fehler findet und erklärt, während der Code die Note berechnet, jedes Zitat prüft und die Daten minderjähriger Schüler schützt."
 date: 2026-11-27
-lastmod: 2026-11-29
+lastmod: 2026-12-20
 slug: aufsaetze-mit-einem-llm-korrigieren
 tags: [KI-Architektur, Agentic Coding, Lokale LLMs]
 keywords: [automatische Korrektur, LLM, Ollama, DSGVO, Bildung, strukturierte JSON-Ausgabe, KI-Architektur]
@@ -30,6 +30,10 @@ Für eine Englischlehrerin an einem Collège habe ich ein Korrekturwerkzeug geba
 Schülers analysiert, der Code aber alles in der Hand behält, was exakt sein muss: die Note, die Zitate, das Layout und
 den Datenschutz. Ergebnis: 72 Aufsätze mit individueller Korrektur und eine Architektur, die bereit ist für ein lokales
 Modell.
+
+Das Modell schlägt Punkte Kriterium für Kriterium vor, mit der Selbstsicherheit eines Navis, das Sie auf
+den Acker schickt. Der Code rechnet zusammen, denn eine KI lässt man keine Summe unbeaufsichtigt bilden. Und die
+Lehrerin hat das letzte Wort, wie immer.
 
 ## Ganze Abende für jede Arbeit
 
